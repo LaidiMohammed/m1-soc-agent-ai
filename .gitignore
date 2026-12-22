@@ -12,3 +12,6 @@ E:/
 
 # Runtime logs
 logs/
+
+# Generated Wazuh certificates (private keys)
+docker/certs/
