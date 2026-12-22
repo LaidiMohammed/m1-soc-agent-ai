@@ -1,0 +1,147 @@
+{
+  "flows_replayed": 2000,
+  "csv": "C:\\Users\\pc\\Documents\\etude\\m1\\2P\\m1-soc-agent-ai\\data\\unsw\\unsw_nb15_slice_20k.csv",
+  "summaries": [
+    {
+      "agent": "reflex",
+      "flows": 2000,
+      "attack_flows": 56,
+      "normal_flows": 1944,
+      "total_cost": 543.8,
+      "utility": -543.8,
+      "mean_cost": 0.2719,
+      "action_counts": {
+        "ignore": 1895,
+        "monitor": 105,
+        "block_src": 0,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 50,
+          "normal": 1845
+        },
+        "monitor": {
+          "attack": 6,
+          "normal": 99
+        },
+        "block_src": {
+          "attack": 0,
+          "normal": 0
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 50,
+      "normals_blocked": 0,
+      "normals_isolated": 0,
+      "attacks_blocked": 0,
+      "decision_log": "results\\agents\\decisions_reflex.csv"
+    },
+    {
+      "agent": "model",
+      "flows": 2000,
+      "attack_flows": 56,
+      "normal_flows": 1944,
+      "total_cost": 5563.6,
+      "utility": -5563.6,
+      "mean_cost": 2.7818,
+      "action_counts": {
+        "ignore": 100,
+        "monitor": 105,
+        "block_src": 1795,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 7,
+          "normal": 93
+        },
+        "monitor": {
+          "attack": 32,
+          "normal": 73
+        },
+        "block_src": {
+          "attack": 17,
+          "normal": 1778
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 7,
+      "normals_blocked": 1778,
+      "normals_isolated": 0,
+      "attacks_blocked": 17,
+      "decision_log": "results\\agents\\decisions_model.csv"
+    },
+    {
+      "agent": "llm",
+      "flows": 2000,
+      "attack_flows": 56,
+      "normal_flows": 1944,
+      "total_cost": 598.2,
+      "utility": -598.2,
+      "mean_cost": 0.2991,
+      "action_counts": {
+        "ignore": 383,
+        "monitor": 1617,
+        "block_src": 0,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 10,
+          "normal": 373
+        },
+        "monitor": {
+          "attack": 46,
+          "normal": 1571
+        },
+        "block_src": {
+          "attack": 0,
+          "normal": 0
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 10,
+      "normals_blocked": 0,
+      "normals_isolated": 0,
+      "attacks_blocked": 0,
+      "llm": {
+        "model": "qwen2.5:3b",
+        "calls": 40,
+        "cached": 194,
+        "invalid": 0,
+        "invalid_rate": 0.0,
+        "latency_ms_total": 209226.9,
+        "latency_ms_mean": 5230.7,
+        "latency_ms_max": 6357.8,
+        "max_calls": 40,
+        "cooldown_flows": 3
+      },
+      "decision_log": "results\\agents\\decisions_llm.csv"
+    }
+  ]
+}

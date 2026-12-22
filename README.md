@@ -90,3 +90,30 @@ src/respond.py     candidate actions / approved-only case creation
 ui/app.py          Streamlit dashboard with Approve / Reject
 docker-compose.yml Wazuh 4.14.9, n8n, TheHive 5, Cortex, optional Ollama
 ```
+
+## Update 23/12/2026 - UNSW-NB15 agent replay (AI project)
+
+New modules:
+```
+src/prepare_unsw.py   download UNSW-NB15 (HF mirror) and export an official-column CSV slice
+src/unsw_replay.py    chronological replay loader (CLI: --csv, --limit)
+src/llm_client.py     Ollama HTTP client with latency measurement
+src/agents.py         reflex / model-based / LLM agents + justified cost matrix
+src/evaluate.py       runs the 3 agents on the same sequence, writes decision logs + summary
+docs/agent_design.md  formalization (PEAS), cost matrix, results
+```
+
+Commands:
+```bash
+python src/prepare_unsw.py --rows 20000
+python src/evaluate.py --csv data/unsw/unsw_nb15_slice_20k.csv --limit 2000 --agents reflex,model,llm --max-llm-calls 40
+```
+
+- Data: UNSW-NB15 via https://huggingface.co/datasets/Mouwiya/UNSW-NB15 (accessed 22/12/2026,
+  academic-research licence); columns follow the official `NUSW-NB15_features.csv`.
+- Model: `qwen2.5:3b` served by local Ollama (http://127.0.0.1:11434), temperature 0,
+  prompt versioned in `src/agents.py`.
+- LLM metrics (2 000 flows): 40 calls, 194 cache hits, 0 invalid, mean latency 5 230.7 ms.
+- HITL tested end-to-end: `results/respond_execute_approved.log`
+  (`executed 1 approved action(s); no blocking performed`).
+- Report re-exported 23/12/2026 (4 pages).
