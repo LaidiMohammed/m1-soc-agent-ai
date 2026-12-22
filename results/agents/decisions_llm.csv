@@ -12,17 +12,17 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 10,1421927414,59.166.0.3,49664,149.171.126.0,53,udp,dns,CON,0.001169,146,178,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 11,1421927414,59.166.0.0,32119,149.171.126.9,111,udp,-,CON,0.078339,568,312,4,4,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 12,1421927414,59.166.0.6,2142,149.171.126.4,53,udp,dns,CON,0.001134,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
-13,1421927414,175.45.176.0,13284,149.171.126.16,80,tcp,http,FIN,2.39039,1362,268,14,6,Reconnaissance,1,monitor,4.0,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,3638.8672000030056,False
-14,1421927414,59.166.0.6,50089,149.171.126.9,80,tcp,http,FIN,28.680214,1052,824,8,10,nan,0,monitor,0.2,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,3793.830699985847,False
-15,1421927414,59.166.0.5,6645,149.171.126.2,80,tcp,http,FIN,29.268066,1052,824,8,10,nan,0,monitor,0.2,Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,3419.4153000134975,False
-16,1421927414,59.166.0.0,3231,149.171.126.5,80,tcp,http,FIN,28.78933,1052,824,8,10,nan,0,monitor,0.2,"Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity, warrant further investigation without immediate blocking or isolation.",4864.547800010769,False
+13,1421927414,175.45.176.0,13284,149.171.126.16,80,tcp,http,FIN,2.39039,1362,268,14,6,Reconnaissance,1,monitor,4.0,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,12421.564999996917,False
+14,1421927414,59.166.0.6,50089,149.171.126.9,80,tcp,http,FIN,28.680214,1052,824,8,10,nan,0,monitor,0.2,Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,6055.443100020057,False
+15,1421927414,59.166.0.5,6645,149.171.126.2,80,tcp,http,FIN,29.268066,1052,824,8,10,nan,0,monitor,0.2,Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,6147.045699995942,False
+16,1421927414,59.166.0.0,3231,149.171.126.5,80,tcp,http,FIN,28.78933,1052,824,8,10,nan,0,monitor,0.2,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,6045.385500008706,False
 17,1421927414,10.40.85.30,0,10.40.85.1,0,arp,-,CON,30.788803,138,84,3,3,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 18,1421927414,10.40.182.1,0,10.40.182.3,0,arp,-,CON,31.328632,56,92,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 19,1421927414,10.40.182.1,0,10.40.182.3,0,arp,-,CON,31.328632,56,92,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 20,1421927414,10.40.85.30,0,10.40.85.1,0,arp,-,CON,30.788803,138,84,3,3,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
-21,1421927414,59.166.0.3,42587,149.171.126.8,25,tcp,smtp,FIN,34.077175,37358,3380,52,42,nan,0,monitor,0.2,Suspicious SMTP traffic with multiple distinct destination ports and recent suspicious activity.,3483.9928000001237,False
-22,1421927414,59.166.0.6,48584,149.171.126.3,80,tcp,http,FIN,34.27533,1684,10168,14,18,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
-23,1421927414,59.166.0.0,2109,149.171.126.9,52908,tcp,-,FIN,36.44381,4552,2976,26,28,nan,0,monitor,0.2,Suspicious TCP FIN packet flow with multiple distinct destination ports and recent suspicious activity.,5538.889199990081,False
+21,1421927414,59.166.0.3,42587,149.171.126.8,25,tcp,smtp,FIN,34.077175,37358,3380,52,42,nan,0,monitor,0.2,"Suspicious SMTP traffic with multiple recent flows and distinct destination ports, warrant further investigation without immediate blocking or isolation.",7479.5141000067815,False
+22,1421927414,59.166.0.6,48584,149.171.126.3,80,tcp,http,FIN,34.27533,1684,10168,14,18,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
+23,1421927414,59.166.0.0,2109,149.171.126.9,52908,tcp,-,FIN,36.44381,4552,2976,26,28,nan,0,monitor,0.2,Suspicious TCP FIN packet flow with multiple distinct destination ports and recent suspicious activity.,7414.746900001774,False
 24,1421927415,10.40.182.3,0,10.40.182.3,0,arp,-,INT,0.0,46,0,1,0,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 25,1421927415,59.166.0.5,40726,149.171.126.6,53,udp,dns,CON,0.001126,146,178,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 26,1421927415,59.166.0.7,12660,149.171.126.4,53,udp,dns,CON,0.001167,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
@@ -37,17 +37,17 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 35,1421927415,59.166.0.1,8989,149.171.126.6,111,udp,-,CON,0.004898,568,312,4,4,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 36,1421927415,59.166.0.4,49346,149.171.126.5,53,udp,dns,CON,0.001111,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 37,1421927415,175.45.176.3,21223,149.171.126.18,32780,udp,-,INT,2.1e-05,728,0,2,0,Exploits,1,ignore,10.0,not suspicious (observable heuristic),,False
-38,1421927415,59.166.0.2,20446,149.171.126.8,80,tcp,http,FIN,28.12635,1052,824,8,10,nan,0,monitor,0.2,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,5249.655099993106,False
-39,1421927415,59.166.0.1,42173,149.171.126.5,80,tcp,http,FIN,28.563492,1052,824,8,10,nan,0,monitor,0.2,"HTTP traffic with unusual state and recent suspicious activity, warrant further investigation.",5284.093099995516,False
-40,1421927415,59.166.0.7,14584,149.171.126.3,80,tcp,http,FIN,28.305147,1052,824,8,10,nan,0,monitor,0.2,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,5134.591000009095,False
-41,1421927415,59.166.0.4,43054,149.171.126.7,80,tcp,http,FIN,28.791166,1052,824,8,10,nan,0,monitor,0.2,"Suspicious activity with multiple recent flows and distinct destination ports, warrant further investigation without immediate blocking or isolation.",6198.487199988449,False
-42,1421927415,59.166.0.1,41214,149.171.126.6,10211,tcp,-,FIN,30.733423,4656,3080,28,30,nan,0,monitor,0.2,Suspicious TCP FIN packet with multiple recent suspicious connections.,5540.2335000108,False
-43,1421927415,59.166.0.9,42988,149.171.126.8,48017,tcp,-,FIN,32.4104,4550,72810,78,80,nan,0,monitor,0.2,Suspicious activity with multiple recent flows and distinct destination ports.,5940.409599978011,False
-44,1421927415,59.166.0.7,18282,149.171.126.9,5190,tcp,-,FIN,32.662319,1272,2572,16,18,nan,0,monitor,0.2,Suspicious TCP FIN packet with multiple recent suspicious connections.,4948.980799992569,False
-45,1421927415,59.166.0.1,55385,149.171.126.9,24033,tcp,-,FIN,34.613087,4656,3080,28,30,nan,0,monitor,0.2,"Suspicious TCP FIN packet flow, but not enough evidence for immediate action.",5404.844899981981,False
-46,1421927415,59.166.0.3,18990,149.171.126.2,5190,tcp,-,FIN,38.281624,1272,2572,16,18,nan,0,monitor,0.2,Suspicious FIN packet and multiple recent suspicious activities.,4811.514000000898,False
-47,1421927415,59.166.0.5,34290,149.171.126.6,25,tcp,smtp,FIN,42.372532,37358,3380,52,42,nan,0,monitor,0.2,Suspicious SMTP traffic with multiple distinct destination ports and recent suspicious activity.,5109.2853999871295,False
-48,1421927416,175.45.176.2,23357,149.171.126.16,80,tcp,http,FIN,0.240139,918,25552,12,24,Exploits,1,monitor,4.0,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,5381.262200011406,False
+38,1421927415,59.166.0.2,20446,149.171.126.8,80,tcp,http,FIN,28.12635,1052,824,8,10,nan,0,monitor,0.2,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,5838.6707000026945,False
+39,1421927415,59.166.0.1,42173,149.171.126.5,80,tcp,http,FIN,28.563492,1052,824,8,10,nan,0,monitor,0.2,"HTTP traffic with unusual state and recent suspicious activity, warrant further investigation.",5644.902900006855,False
+40,1421927415,59.166.0.7,14584,149.171.126.3,80,tcp,http,FIN,28.305147,1052,824,8,10,nan,0,monitor,0.2,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,5920.649100007722,False
+41,1421927415,59.166.0.4,43054,149.171.126.7,80,tcp,http,FIN,28.791166,1052,824,8,10,nan,0,monitor,0.2,"Suspicious activity with multiple recent flows and distinct destination ports, warrant further investigation without immediate blocking or isolation.",6535.340800008271,False
+42,1421927415,59.166.0.1,41214,149.171.126.6,10211,tcp,-,FIN,30.733423,4656,3080,28,30,nan,0,monitor,0.2,Suspicious TCP FIN packet with multiple recent suspicious connections.,5751.573500019731,False
+43,1421927415,59.166.0.9,42988,149.171.126.8,48017,tcp,-,FIN,32.4104,4550,72810,78,80,nan,0,monitor,0.2,Suspicious activity with multiple recent flows and distinct destination ports.,5049.9706999980845,False
+44,1421927415,59.166.0.7,18282,149.171.126.9,5190,tcp,-,FIN,32.662319,1272,2572,16,18,nan,0,monitor,0.2,Suspicious TCP FIN packet with multiple recent suspicious connections.,4744.435800006613,False
+45,1421927415,59.166.0.1,55385,149.171.126.9,24033,tcp,-,FIN,34.613087,4656,3080,28,30,nan,0,monitor,0.2,"Suspicious TCP FIN packet flow, but not enough evidence for immediate action.",5224.546800018288,False
+46,1421927415,59.166.0.3,18990,149.171.126.2,5190,tcp,-,FIN,38.281624,1272,2572,16,18,nan,0,monitor,0.2,Suspicious FIN packet and multiple recent suspicious activities.,4454.8395999881905,False
+47,1421927415,59.166.0.5,34290,149.171.126.6,25,tcp,smtp,FIN,42.372532,37358,3380,52,42,nan,0,monitor,0.2,Suspicious SMTP traffic with multiple distinct destination ports and recent suspicious activity.,4828.2274000230245,False
+48,1421927416,175.45.176.2,23357,149.171.126.16,80,tcp,http,FIN,0.240139,918,25552,12,24,Exploits,1,monitor,4.0,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,5027.157800010173,False
 49,1421927416,59.166.0.3,4192,149.171.126.9,53,udp,dns,CON,0.001101,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 50,1421927416,59.166.0.2,26872,149.171.126.8,53,udp,dns,CON,0.001082,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 51,1421927416,59.166.0.8,24946,149.171.126.2,53,udp,dns,CON,0.001122,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
@@ -58,16 +58,16 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 56,1421927416,59.166.0.8,25100,149.171.126.9,53,udp,dns,CON,0.001196,146,178,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 57,1421927416,59.166.0.1,29704,149.171.126.1,53,udp,dns,CON,0.001101,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 58,1421927416,59.166.0.2,58325,149.171.126.0,80,tcp,http,FIN,27.442144,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
-59,1421927416,59.166.0.3,6051,149.171.126.8,80,tcp,http,FIN,26.991116,1052,824,8,10,nan,0,monitor,0.2,"Suspicious HTTP traffic, but not enough evidence for immediate action or escalation.",5436.470899992855,False
+59,1421927416,59.166.0.3,6051,149.171.126.8,80,tcp,http,FIN,26.991116,1052,824,8,10,nan,0,monitor,0.2,"Suspicious HTTP traffic, but not enough evidence for immediate action or escalation.",5040.360000013607,False
 60,1421927416,59.166.0.1,50815,149.171.126.0,80,tcp,http,FIN,27.092768,1052,824,8,10,nan,0,monitor,0.2,"cached: HTTP traffic with unusual state and recent suspicious activity, warrant further investigation.",,True
 61,1421927416,59.166.0.1,50815,149.171.126.0,80,tcp,http,FIN,27.092768,1052,824,8,10,nan,0,monitor,0.2,"cached: HTTP traffic with unusual state and recent suspicious activity, warrant further investigation.",,True
 62,1421927416,59.166.0.7,4567,149.171.126.4,80,tcp,http,FIN,26.93326,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 63,1421927416,59.166.0.5,51626,149.171.126.3,80,tcp,http,FIN,27.7742,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
-64,1421927416,59.166.0.8,26731,149.171.126.0,80,tcp,http,FIN,27.833111,1052,824,8,10,nan,0,monitor,0.2,"Suspicious HTTP traffic to a non-specific port, potential DDoS or scanning activity.",5657.595199998468,False
+64,1421927416,59.166.0.8,26731,149.171.126.0,80,tcp,http,FIN,27.833111,1052,824,8,10,nan,0,monitor,0.2,"Suspicious HTTP traffic to a non-specific port, potential DDoS or scanning activity.",5600.815000012517,False
 65,1421927416,59.166.0.8,27163,149.171.126.9,80,tcp,http,FIN,29.643118,1580,10168,12,18,nan,0,monitor,0.2,cooldown: LLM not called,,False
-66,1421927416,59.166.0.6,5544,149.171.126.4,22,tcp,ssh,FIN,37.695564,9608,12298,110,114,nan,0,monitor,0.2,Suspicious ssh traffic from a known malicious IP address for an extended period.,5388.202099973569,False
-67,1421927416,59.166.0.9,45285,149.171.126.1,25,tcp,smtp,FIN,39.079178,37358,3380,52,42,nan,0,monitor,0.2,"Suspicious SMTP traffic, but not enough evidence for immediate action yet.",5372.939099994255,False
-68,1421927416,59.166.0.0,60749,149.171.126.6,25,tcp,smtp,FIN,42.194206,37358,3380,52,42,nan,0,monitor,0.2,"Suspicious SMTP traffic, but not enough evidence for immediate action.",5142.10280001862,False
+66,1421927416,59.166.0.6,5544,149.171.126.4,22,tcp,ssh,FIN,37.695564,9608,12298,110,114,nan,0,monitor,0.2,Suspicious ssh traffic from a known malicious IP address for an extended period.,4984.010799991665,False
+67,1421927416,59.166.0.9,45285,149.171.126.1,25,tcp,smtp,FIN,39.079178,37358,3380,52,42,nan,0,monitor,0.2,"Suspicious SMTP traffic, but not enough evidence for immediate action yet.",5039.008199993987,False
+68,1421927416,59.166.0.0,60749,149.171.126.6,25,tcp,smtp,FIN,42.194206,37358,3380,52,42,nan,0,monitor,0.2,"Suspicious SMTP traffic, but not enough evidence for immediate action.",4823.740899999393,False
 69,1421927417,59.166.0.7,36998,149.171.126.6,53,udp,dns,CON,0.001058,146,178,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 70,1421927417,59.166.0.7,6438,149.171.126.8,53,udp,dns,CON,0.0011,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 71,1421927417,59.166.0.8,1416,149.171.126.0,53,udp,dns,CON,0.001126,146,178,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
@@ -75,17 +75,17 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 73,1421927417,59.166.0.4,38902,149.171.126.7,53,udp,dns,CON,0.001094,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 74,1421927417,59.166.0.0,9897,149.171.126.8,53,udp,dns,CON,0.001092,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 75,1421927417,59.166.0.3,44759,149.171.126.1,53,udp,dns,CON,0.001082,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
-76,1421927417,175.45.176.2,13792,149.171.126.16,5555,tcp,-,FIN,0.17519,8168,268,14,6,Exploits,1,monitor,4.0,"Suspicious TCP FIN packet with multiple recent connections and distinct destination ports, warrant further investigation.",6227.313299983507,False
+76,1421927417,175.45.176.2,13792,149.171.126.16,5555,tcp,-,FIN,0.17519,8168,268,14,6,Exploits,1,monitor,4.0,"Suspicious TCP FIN packet with multiple recent connections and distinct destination ports, warrant further investigation.",5792.348700022558,False
 77,1421927417,59.166.0.7,8200,149.171.126.4,80,tcp,http,FIN,26.605263,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
-78,1421927417,59.166.0.3,10741,149.171.126.8,80,tcp,http,FIN,26.564104,1052,824,8,10,nan,0,monitor,0.2,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,5110.041999985697,False
-79,1421927417,59.166.0.0,11654,149.171.126.5,80,tcp,http,FIN,26.464136,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity, warrant further investigation without immediate blocking or isolation.",,True
+78,1421927417,59.166.0.3,10741,149.171.126.8,80,tcp,http,FIN,26.564104,1052,824,8,10,nan,0,monitor,0.2,Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,4925.2974999835715,False
+79,1421927417,59.166.0.0,11654,149.171.126.5,80,tcp,http,FIN,26.464136,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 80,1421927417,59.166.0.4,40460,149.171.126.1,80,tcp,http,FIN,26.295465,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious activity with multiple recent flows and distinct destination ports, warrant further investigation without immediate blocking or isolation.",,True
 81,1421927417,59.166.0.8,21612,149.171.126.0,80,tcp,http,FIN,28.208326,1580,10168,12,18,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic to a non-specific port, potential DDoS or scanning activity.",,True
-82,1421927417,59.166.0.4,22873,149.171.126.5,5190,tcp,-,FIN,27.402979,1272,2572,16,18,nan,0,monitor,0.2,"Suspicious TCP FIN packet flow, but not enough evidence for immediate action.",5431.749899988063,False
+82,1421927417,59.166.0.4,22873,149.171.126.5,5190,tcp,-,FIN,27.402979,1272,2572,16,18,nan,0,monitor,0.2,"Suspicious TCP FIN packet flow, but not enough evidence for immediate action.",4919.018299988238,False
 83,1421927417,59.166.0.7,17249,149.171.126.2,80,tcp,http,FIN,30.451504,1684,10168,14,18,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
-84,1421927417,59.166.0.0,21702,149.171.126.0,61361,tcp,-,FIN,31.022423,4654,72914,80,82,nan,0,monitor,0.2,Suspicious TCP FIN packet flow with multiple distinct destination ports and recent suspicious activity.,5556.32410000544,False
+84,1421927417,59.166.0.0,21702,149.171.126.0,61361,tcp,-,FIN,31.022423,4654,72914,80,82,nan,0,monitor,0.2,Suspicious TCP FIN packet flow with multiple distinct destination ports and recent suspicious activity.,4971.029899985297,False
 85,1421927417,59.166.0.7,59053,149.171.126.4,5190,tcp,-,FIN,33.668163,1272,2572,16,18,nan,0,monitor,0.2,cached: Suspicious TCP FIN packet with multiple recent suspicious connections.,,True
-86,1421927417,59.166.0.4,15925,149.171.126.8,25,tcp,smtp,FIN,37.171471,37358,3276,52,40,nan,0,monitor,0.2,"Suspicious SMTP traffic, but not enough evidence for immediate action.",5065.155799995409,False
+86,1421927417,59.166.0.4,15925,149.171.126.8,25,tcp,smtp,FIN,37.171471,37358,3276,52,40,nan,0,monitor,0.2,"Suspicious SMTP traffic, but not enough evidence for immediate action.",4626.697700005025,False
 87,1421927418,175.45.176.2,26939,149.171.126.10,80,tcp,http,FIN,0.1906,844,268,10,6,Exploits,1,monitor,4.0,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 88,1421927418,59.166.0.2,58304,149.171.126.4,53,udp,dns,CON,0.001089,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 89,1421927418,59.166.0.8,7419,149.171.126.1,53,udp,dns,CON,0.001126,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
@@ -96,16 +96,16 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 94,1421927418,59.166.0.3,54634,149.171.126.3,53,udp,dns,CON,0.001089,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 95,1421927418,59.166.0.4,26778,149.171.126.6,53,udp,dns,CON,0.001122,146,178,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 96,1421927418,59.166.0.6,60756,149.171.126.2,53,udp,dns,CON,0.001201,130,162,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
-97,1421927418,59.166.0.2,30266,149.171.126.3,80,tcp,http,FIN,25.474094,1052,824,8,10,nan,0,monitor,0.2,"Suspicious HTTP traffic to a potentially malicious IP, warrant further investigation without immediate action.",5541.943899996113,False
+97,1421927418,59.166.0.2,30266,149.171.126.3,80,tcp,http,FIN,25.474094,1052,824,8,10,nan,0,monitor,0.2,"Suspicious HTTP traffic to a potentially malicious IP, warrant further investigation without immediate action.",4964.068600005703,False
 98,1421927418,59.166.0.3,58220,149.171.126.4,80,tcp,http,FIN,25.376249,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic, but not enough evidence for immediate action or escalation.",,True
 99,1421927418,59.166.0.1,1736,149.171.126.2,80,tcp,http,FIN,25.450432,1052,824,8,10,nan,0,monitor,0.2,"cached: HTTP traffic with unusual state and recent suspicious activity, warrant further investigation.",,True
 100,1421927418,59.166.0.8,38983,149.171.126.0,80,tcp,http,FIN,24.954138,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic to a non-specific port, potential DDoS or scanning activity.",,True
 101,1421927418,59.166.0.2,49350,149.171.126.2,80,tcp,http,FIN,28.363314,1580,10168,12,18,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic to a potentially malicious IP, warrant further investigation without immediate action.",,True
-102,1421927418,59.166.0.2,14075,149.171.126.1,39991,tcp,-,FIN,29.615318,4656,3080,28,30,nan,0,monitor,0.2,Suspicious TCP FIN packet flow with multiple recent suspicious activities.,5056.29670000053,False
-103,1421927418,59.166.0.6,54406,149.171.126.8,21,tcp,ftp,FIN,32.390953,2934,3742,52,54,nan,0,monitor,0.2,"Suspicious activity on FTP port, warrant further investigation without immediate intervention.",5549.682899989421,False
+102,1421927418,59.166.0.2,14075,149.171.126.1,39991,tcp,-,FIN,29.615318,4656,3080,28,30,nan,0,monitor,0.2,Suspicious TCP FIN packet flow with multiple recent suspicious activities.,4641.514899994945,False
+103,1421927418,59.166.0.6,54406,149.171.126.8,21,tcp,ftp,FIN,32.390953,2934,3742,52,54,nan,0,monitor,0.2,"Suspicious activity on FTP port, warrant further investigation without immediate intervention.",4675.418200000422,False
 104,1421927418,59.166.0.4,28756,149.171.126.1,25,tcp,smtp,FIN,32.666801,37358,3380,52,42,nan,0,monitor,0.2,"cached: Suspicious SMTP traffic, but not enough evidence for immediate action.",,True
-105,1421927418,59.166.0.4,8987,149.171.126.9,13883,tcp,-,FIN,32.394772,3910,51912,66,68,nan,0,monitor,0.2,Suspicious TCP FIN packet with multiple recent suspicious connections.,5060.246000008192,False
-106,1421927418,59.166.0.0,3507,149.171.126.3,22,tcp,ssh,FIN,38.607452,9504,12402,108,116,nan,0,monitor,0.2,"Suspicious SSH traffic from a known malicious IP range, warrant further investigation without immediate action.",6357.795100018848,False
+105,1421927418,59.166.0.4,8987,149.171.126.9,13883,tcp,-,FIN,32.394772,3910,51912,66,68,nan,0,monitor,0.2,Suspicious TCP FIN packet with multiple recent suspicious connections.,4460.630800022045,False
+106,1421927418,59.166.0.0,3507,149.171.126.3,22,tcp,ssh,FIN,38.607452,9504,12402,108,116,nan,0,monitor,0.2,"Suspicious SSH traffic from a known malicious IP range, warrant further investigation without immediate action.",5141.276300011668,False
 107,1421927419,59.166.0.6,25689,149.171.126.4,53,udp,dns,CON,0.001079,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 108,1421927419,59.166.0.1,16931,149.171.126.3,38340,udp,-,CON,0.001864,528,304,4,4,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 109,1421927419,59.166.0.1,15133,149.171.126.3,111,udp,-,CON,0.0051,568,312,4,4,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
@@ -118,16 +118,16 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 116,1421927419,59.166.0.2,24697,149.171.126.7,80,tcp,http,FIN,23.899174,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 117,1421927419,59.166.0.1,26232,149.171.126.4,80,tcp,http,FIN,24.033424,1052,824,8,10,nan,0,monitor,0.2,"cached: HTTP traffic with unusual state and recent suspicious activity, warrant further investigation.",,True
 118,1421927419,59.166.0.5,15794,149.171.126.6,80,tcp,http,FIN,24.73114,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
-119,1421927419,59.166.0.6,27412,149.171.126.9,80,tcp,http,FIN,23.828184,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
-120,1421927419,59.166.0.9,37442,149.171.126.5,64070,tcp,-,FIN,28.03735,4654,72810,80,80,nan,0,monitor,0.2,"Suspicious TCP FIN packet flow with multiple recent suspicious activities, warrant further investigation.",5553.38369999663,False
-121,1421927419,59.166.0.1,64239,149.171.126.3,36191,tcp,-,FIN,28.696102,4552,2976,26,28,nan,0,monitor,0.2,Suspicious TCP FIN packet flow with multiple recent suspicious connections.,5150.92809998896,False
+119,1421927419,59.166.0.6,27412,149.171.126.9,80,tcp,http,FIN,23.828184,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
+120,1421927419,59.166.0.9,37442,149.171.126.5,64070,tcp,-,FIN,28.03735,4654,72810,80,80,nan,0,monitor,0.2,"Suspicious TCP FIN packet flow with multiple recent suspicious activities, warrant further investigation.",5063.753800000995,False
+121,1421927419,59.166.0.1,64239,149.171.126.3,36191,tcp,-,FIN,28.696102,4552,2976,26,28,nan,0,monitor,0.2,Suspicious TCP FIN packet flow with multiple recent suspicious connections.,4495.735099975718,False
 122,1421927419,59.166.0.1,11836,149.171.126.5,5190,tcp,-,FIN,30.626579,1272,2572,16,18,nan,0,monitor,0.2,cooldown: LLM not called,,False
 123,1421927419,59.166.0.1,64150,149.171.126.6,17453,tcp,-,FIN,30.727074,4654,72810,80,80,nan,0,monitor,0.2,cooldown: LLM not called,,False
-124,1421927419,59.166.0.5,61007,149.171.126.3,63324,tcp,-,FIN,30.41997,3806,51912,64,68,nan,0,monitor,0.2,"Suspicious FIN packet with multiple recent flows and distinct destination ports, warrant further investigation.",5812.134199979482,False
-125,1421927419,59.166.0.6,39954,149.171.126.4,143,tcp,-,FIN,38.953369,7810,14540,122,126,nan,0,monitor,0.2,Suspicious TCP FIN packet with multiple recent suspicious activities.,4953.43409999623,False
+124,1421927419,59.166.0.5,61007,149.171.126.3,63324,tcp,-,FIN,30.41997,3806,51912,64,68,nan,0,monitor,0.2,"Suspicious FIN packet with multiple recent flows and distinct destination ports, warrant further investigation.",5141.197099990677,False
+125,1421927419,59.166.0.6,39954,149.171.126.4,143,tcp,-,FIN,38.953369,7810,14540,122,126,nan,0,monitor,0.2,Suspicious TCP FIN packet with multiple recent suspicious activities.,4318.777100008447,False
 126,1421927419,10.40.85.1,0,10.40.85.30,0,arp,-,CON,47.009506,84,138,3,3,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 127,1421927419,10.40.85.1,0,10.40.85.30,0,arp,-,CON,47.009506,84,138,3,3,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
-128,1421927420,175.45.176.0,29309,149.171.126.14,3000,tcp,-,FIN,0.19491,844,268,10,6,Generic,1,monitor,4.0,"Suspicious TCP FIN packet with no apparent attack signature, but recent suspicious activity warrants continued monitoring.",5864.358399994671,False
+128,1421927420,175.45.176.0,29309,149.171.126.14,3000,tcp,-,FIN,0.19491,844,268,10,6,Generic,1,monitor,4.0,"Suspicious TCP FIN packet with no apparent attack signature, but recent suspicious activity warrants continued monitoring.",5449.806799995713,False
 129,1421927420,59.166.0.1,31564,149.171.126.8,55173,udp,-,CON,0.011205,528,304,4,4,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 130,1421927420,59.166.0.8,44119,149.171.126.2,53,udp,dns,CON,0.001091,130,162,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 131,1421927420,59.166.0.9,41515,149.171.126.5,53,udp,dns,CON,0.001091,130,162,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
@@ -140,9 +140,9 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 138,1421927420,59.166.0.5,49910,149.171.126.5,53,udp,dns,CON,0.001044,130,162,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 139,1421927420,59.166.0.2,1643,149.171.126.5,80,tcp,http,FIN,23.296978,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 140,1421927420,59.166.0.3,14306,149.171.126.7,80,tcp,http,FIN,23.02706,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic, but not enough evidence for immediate action or escalation.",,True
-141,1421927420,59.166.0.5,51022,149.171.126.2,30318,tcp,-,FIN,26.173834,4152,2976,26,28,nan,0,monitor,0.2,Suspicious TCP FIN packet flow with multiple recent suspicious activities.,4999.01180001325,False
-142,1421927420,59.166.0.1,52493,149.171.126.8,31379,tcp,-,FIN,28.512877,4656,2976,28,28,nan,0,monitor,0.2,"Suspicious activity with multiple recent flows and distinct destination ports, warrant further investigation.",5717.751999996835,False
-143,1421927420,59.166.0.8,4936,149.171.126.2,25,tcp,smtp,FIN,30.36681,37358,3380,52,42,nan,0,monitor,0.2,Suspicious SMTP traffic to a non-standard port with multiple recent suspicious activities.,5479.184999974677,False
+141,1421927420,59.166.0.5,51022,149.171.126.2,30318,tcp,-,FIN,26.173834,4152,2976,26,28,nan,0,monitor,0.2,Suspicious TCP FIN packet flow with multiple recent suspicious activities.,4536.625000007916,False
+142,1421927420,59.166.0.1,52493,149.171.126.8,31379,tcp,-,FIN,28.512877,4656,2976,28,28,nan,0,monitor,0.2,"Suspicious activity with multiple recent flows and distinct destination ports, warrant further investigation.",5006.477899994934,False
+143,1421927420,59.166.0.8,4936,149.171.126.2,25,tcp,smtp,FIN,30.36681,37358,3380,52,42,nan,0,monitor,0.2,Suspicious SMTP traffic to a non-standard port with multiple recent suspicious activities.,4837.853700009873,False
 144,1421927420,59.166.0.0,38981,149.171.126.9,50862,tcp,-,FIN,30.085274,4550,72914,78,82,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 145,1421927420,59.166.0.5,43388,149.171.126.6,21,tcp,ftp,FIN,30.675447,2934,3742,52,54,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 146,1421927420,59.166.0.9,14906,149.171.126.4,21,tcp,ftp,FIN,33.428963,2934,3740,52,54,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -160,8 +160,8 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 158,1421927421,175.45.176.0,4159,149.171.126.18,80,tcp,http,FIN,0.432056,838,986,10,10,Exploits,1,monitor,4.0,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 159,1421927421,59.166.0.2,21003,149.171.126.9,80,tcp,http,FIN,22.198818,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 160,1421927421,59.166.0.7,50602,149.171.126.0,80,tcp,http,FIN,21.873175,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
-161,1421927421,59.166.0.6,50778,149.171.126.0,80,tcp,http,FIN,22.006037,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
-162,1421927421,59.166.0.6,17431,149.171.126.6,80,tcp,http,FIN,22.784115,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+161,1421927421,59.166.0.6,50778,149.171.126.0,80,tcp,http,FIN,22.006037,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
+162,1421927421,59.166.0.6,17431,149.171.126.6,80,tcp,http,FIN,22.784115,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 163,1421927421,59.166.0.8,61715,149.171.126.3,1173,tcp,-,FIN,23.850355,3910,51912,66,68,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 164,1421927421,59.166.0.4,40650,149.171.126.7,38455,tcp,-,FIN,25.357216,3806,51808,64,66,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 165,1421927421,59.166.0.1,28468,149.171.126.3,80,tcp,http,FIN,25.75333,1684,10168,14,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -196,7 +196,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 194,1421927423,175.45.176.2,43850,149.171.126.13,80,tcp,http,FIN,0.244832,876,9446,10,14,Exploits,1,monitor,4.0,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 195,1421927423,59.166.0.8,64516,149.171.126.2,80,tcp,http,FIN,20.457491,1052,824,8,10,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 196,1421927423,59.166.0.3,21777,149.171.126.2,80,tcp,http,FIN,20.291468,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic, but not enough evidence for immediate action or escalation.",,True
-197,1421927423,59.166.0.6,62669,149.171.126.2,80,tcp,http,FIN,20.481709,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+197,1421927423,59.166.0.6,62669,149.171.126.2,80,tcp,http,FIN,20.481709,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 198,1421927423,59.166.0.8,18211,149.171.126.8,80,tcp,http,FIN,20.632902,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic to a non-specific port, potential DDoS or scanning activity.",,True
 199,1421927423,59.166.0.9,32265,149.171.126.5,80,tcp,http,FIN,23.473442,1580,10168,12,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 200,1421927423,59.166.0.4,61278,149.171.126.0,80,tcp,http,FIN,24.681704,1580,10168,12,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -267,15 +267,15 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 265,1421927427,175.45.176.0,9590,149.171.126.10,6661,tcp,-,FIN,0.214735,980,268,10,6,Exploits,1,monitor,4.0,call budget exhausted: fallback,,False
 266,1421927427,175.45.176.0,36918,149.171.126.17,80,tcp,http,FIN,0.911799,1506,141751,26,114,Exploits,1,monitor,4.0,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 267,1421927427,59.166.0.3,48463,149.171.126.4,80,tcp,http,FIN,16.012999,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic, but not enough evidence for immediate action or escalation.",,True
-268,1421927427,59.166.0.0,52076,149.171.126.2,80,tcp,http,FIN,16.445951,1034,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity, warrant further investigation without immediate blocking or isolation.",,True
+268,1421927427,59.166.0.0,52076,149.171.126.2,80,tcp,http,FIN,16.445951,1034,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 269,1421927427,59.166.0.3,27391,149.171.126.5,80,tcp,http,FIN,16.554028,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic, but not enough evidence for immediate action or escalation.",,True
 270,1421927427,59.166.0.4,45240,149.171.126.5,80,tcp,http,FIN,19.429695,17850,1087890,334,746,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 271,1421927427,59.166.0.7,60342,149.171.126.0,59285,tcp,-,FIN,20.215185,4550,72810,78,80,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-272,1421927427,59.166.0.6,56745,149.171.126.5,80,tcp,http,FIN,20.923395,1684,10168,14,18,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+272,1421927427,59.166.0.6,56745,149.171.126.5,80,tcp,http,FIN,20.923395,1684,10168,14,18,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 273,1421927427,59.166.0.0,45892,149.171.126.0,80,tcp,http,FIN,21.601025,1580,10168,12,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 274,1421927427,59.166.0.0,46691,149.171.126.2,61931,tcp,-,FIN,24.009266,3910,51912,66,68,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 275,1421927427,59.166.0.2,55284,149.171.126.3,25,tcp,smtp,FIN,28.329073,37358,3380,52,42,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-276,1421927427,59.166.0.6,47502,149.171.126.3,80,tcp,http,FIN,31.964037,19410,1087900,364,746,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+276,1421927427,59.166.0.6,47502,149.171.126.3,80,tcp,http,FIN,31.964037,19410,1087900,364,746,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 277,1421927428,59.166.0.4,64521,149.171.126.9,53,udp,dns,CON,0.001084,146,178,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 278,1421927428,59.166.0.6,8569,149.171.126.2,53,udp,dns,CON,0.001106,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 279,1421927428,59.166.0.1,13156,149.171.126.9,53,udp,dns,CON,0.001104,130,162,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
@@ -285,7 +285,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 283,1421927428,59.166.0.3,42094,149.171.126.0,53,udp,dns,CON,0.00109,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 284,1421927428,175.45.176.0,27804,149.171.126.16,111,tcp,-,FIN,0.695382,564,354,10,8,Reconnaissance,1,monitor,4.0,call budget exhausted: fallback,,False
 285,1421927428,59.166.0.3,45797,149.171.126.3,80,tcp,http,FIN,15.715037,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
-286,1421927428,59.166.0.6,10412,149.171.126.8,80,tcp,http,FIN,15.562955,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+286,1421927428,59.166.0.6,10412,149.171.126.8,80,tcp,http,FIN,15.562955,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 287,1421927428,59.166.0.5,25317,149.171.126.2,80,tcp,http,FIN,15.408968,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 288,1421927428,59.166.0.5,10525,149.171.126.2,48241,tcp,-,FIN,16.933159,3806,51808,64,66,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 289,1421927428,59.166.0.2,21922,149.171.126.5,37563,tcp,-,FIN,18.977949,4550,72810,78,80,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -301,9 +301,9 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 299,1421927429,59.166.0.4,28228,149.171.126.1,53,udp,dns,CON,0.001164,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 300,1421927429,175.45.176.2,63163,149.171.126.11,8080,tcp,http,FIN,0.290395,1314,1172,12,8,Exploits,1,monitor,4.0,call budget exhausted: fallback,,False
 301,1421927429,59.166.0.0,47184,149.171.126.1,80,tcp,http,FIN,14.197116,1052,824,8,10,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-302,1421927429,59.166.0.0,2639,149.171.126.0,80,tcp,http,FIN,14.255907,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity, warrant further investigation without immediate blocking or isolation.",,True
+302,1421927429,59.166.0.0,2639,149.171.126.0,80,tcp,http,FIN,14.255907,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 303,1421927429,59.166.0.4,29776,149.171.126.9,80,tcp,http,FIN,14.398533,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious activity with multiple recent flows and distinct destination ports, warrant further investigation without immediate blocking or isolation.",,True
-304,1421927429,59.166.0.6,45559,149.171.126.2,80,tcp,http,FIN,14.31095,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+304,1421927429,59.166.0.6,45559,149.171.126.2,80,tcp,http,FIN,14.31095,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 305,1421927429,59.166.0.3,9393,149.171.126.6,5190,tcp,-,FIN,15.672348,1272,2572,16,18,nan,0,monitor,0.2,cached: Suspicious FIN packet and multiple recent suspicious activities.,,True
 306,1421927429,59.166.0.6,7341,149.171.126.1,5190,tcp,-,FIN,17.093594,2024,4312,24,24,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 307,1421927429,59.166.0.6,24963,149.171.126.5,5190,tcp,-,FIN,18.769098,2024,4416,24,26,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -361,7 +361,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 359,1421927432,59.166.0.3,63421,149.171.126.9,111,udp,-,CON,0.004906,568,312,4,4,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 360,1421927432,175.45.176.0,30003,149.171.126.14,143,tcp,-,FIN,1.040816,1608,132728,32,116,Exploits,1,monitor,4.0,call budget exhausted: fallback,,False
 361,1421927432,59.166.0.0,31813,149.171.126.2,80,tcp,http,FIN,10.929884,1052,824,8,10,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-362,1421927432,59.166.0.6,14412,149.171.126.5,80,tcp,http,FIN,11.651845,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+362,1421927432,59.166.0.6,14412,149.171.126.5,80,tcp,http,FIN,11.651845,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 363,1421927432,59.166.0.7,64065,149.171.126.3,80,tcp,http,FIN,11.38493,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 364,1421927432,59.166.0.1,59390,149.171.126.6,80,tcp,http,FIN,11.131927,1052,824,8,10,nan,0,monitor,0.2,"cached: HTTP traffic with unusual state and recent suspicious activity, warrant further investigation.",,True
 365,1421927432,59.166.0.4,57291,149.171.126.4,80,tcp,http,FIN,15.392247,1684,10168,14,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -397,7 +397,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 395,1421927434,59.166.0.2,17916,149.171.126.5,53,udp,dns,CON,0.001096,146,178,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 396,1421927434,59.166.0.5,23282,149.171.126.9,53,udp,dns,CON,0.001095,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 397,1421927434,175.45.176.3,9002,149.171.126.19,111,tcp,-,FIN,0.629429,564,354,10,8,Reconnaissance,1,monitor,4.0,call budget exhausted: fallback,,False
-398,1421927434,59.166.0.0,47744,149.171.126.8,80,tcp,http,FIN,9.113057,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity, warrant further investigation without immediate blocking or isolation.",,True
+398,1421927434,59.166.0.0,47744,149.171.126.8,80,tcp,http,FIN,9.113057,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 399,1421927434,59.166.0.5,60805,149.171.126.8,80,tcp,http,FIN,9.713099,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 400,1421927434,59.166.0.7,64299,149.171.126.7,80,tcp,http,FIN,9.993944,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 401,1421927434,59.166.0.3,23415,149.171.126.1,21,tcp,ftp,FIN,12.40586,2934,3742,52,54,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -432,7 +432,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 430,1421927436,59.166.0.8,62042,149.171.126.5,80,tcp,http,FIN,7.64781,1052,824,8,10,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 431,1421927436,59.166.0.2,49150,149.171.126.7,80,tcp,http,FIN,6.700934,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 432,1421927436,59.166.0.2,20120,149.171.126.2,80,tcp,http,FIN,7.790827,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic to a potentially malicious IP, warrant further investigation without immediate action.",,True
-433,1421927436,59.166.0.6,29826,149.171.126.6,80,tcp,http,FIN,7.260025,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+433,1421927436,59.166.0.6,29826,149.171.126.6,80,tcp,http,FIN,7.260025,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 434,1421927436,59.166.0.9,25023,149.171.126.1,38586,tcp,-,FIN,8.696906,3806,51808,64,66,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 435,1421927436,59.166.0.4,26147,149.171.126.6,56231,tcp,-,FIN,12.487157,4550,72810,78,80,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 436,1421927436,59.166.0.2,49257,149.171.126.8,22,tcp,ssh,FIN,14.658149,5928,8010,62,58,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -485,7 +485,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 483,1421927439,59.166.0.4,21489,149.171.126.7,53,udp,dns,CON,0.001144,130,162,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 484,1421927439,59.166.0.8,45682,149.171.126.0,53,udp,dns,CON,0.001257,130,162,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 485,1421927439,175.45.176.1,24289,149.171.126.19,25,tcp,smtp,FIN,0.787029,3422,1834,20,20,Exploits,1,monitor,4.0,call budget exhausted: fallback,,False
-486,1421927439,59.166.0.6,10963,149.171.126.4,80,tcp,http,FIN,4.503565,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+486,1421927439,59.166.0.6,10963,149.171.126.4,80,tcp,http,FIN,4.503565,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 487,1421927439,59.166.0.9,23654,149.171.126.6,80,tcp,http,FIN,3.846685,1052,824,8,10,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 488,1421927439,59.166.0.8,13400,149.171.126.8,5190,tcp,-,FIN,6.755689,1272,2572,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 489,1421927439,59.166.0.0,36012,149.171.126.9,80,tcp,http,FIN,7.873177,1580,10168,12,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -524,7 +524,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 522,1421927441,59.166.0.8,29249,149.171.126.6,80,tcp,http,FIN,2.006714,1052,824,8,10,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 523,1421927441,59.166.0.7,60165,149.171.126.6,80,tcp,http,FIN,2.252992,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 524,1421927441,59.166.0.8,24415,149.171.126.1,80,tcp,http,FIN,2.012737,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic to a non-specific port, potential DDoS or scanning activity.",,True
-525,1421927441,59.166.0.0,57998,149.171.126.2,80,tcp,http,FIN,1.75201,1052,824,8,10,nan,0,monitor,0.2,"cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity, warrant further investigation without immediate blocking or isolation.",,True
+525,1421927441,59.166.0.0,57998,149.171.126.2,80,tcp,http,FIN,1.75201,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
 526,1421927441,59.166.0.1,15456,149.171.126.0,12939,tcp,-,FIN,5.087665,3910,51808,66,66,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 527,1421927441,59.166.0.5,26053,149.171.126.4,5190,tcp,-,FIN,8.775312,2024,4416,24,26,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 528,1421927441,59.166.0.2,15993,149.171.126.4,143,tcp,-,FIN,12.750272,7810,14540,122,126,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -983,7 +983,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 981,1421927444,59.166.0.3,36845,149.171.126.2,6881,tcp,-,FIN,0.369066,1540,1644,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 982,1421927444,59.166.0.5,27305,149.171.126.5,6881,tcp,-,FIN,0.852985,2302,34406,30,42,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 983,1421927444,59.166.0.5,51619,149.171.126.5,6881,tcp,-,FIN,0.362594,1540,1644,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-984,1421927444,59.166.0.6,50692,149.171.126.3,80,tcp,http,FIN,0.055553,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+984,1421927444,59.166.0.6,50692,149.171.126.3,80,tcp,http,FIN,0.055553,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 985,1421927444,59.166.0.3,19265,149.171.126.6,6881,tcp,-,FIN,0.635081,1540,1644,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 986,1421927444,59.166.0.3,36740,149.171.126.6,6881,tcp,-,FIN,0.56303,1540,1644,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 987,1421927444,59.166.0.4,47376,149.171.126.7,53,udp,dns,CON,0.000887,130,162,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
@@ -1489,7 +1489,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 1487,1421927452,59.166.0.0,56045,149.171.126.1,22,tcp,ssh,FIN,4.82898,5928,8010,62,58,nan,0,monitor,0.2,"cached: Suspicious SSH traffic from a known malicious IP range, warrant further investigation without immediate action.",,True
 1488,1421927452,59.166.0.7,12384,149.171.126.3,25,tcp,smtp,FIN,7.458629,37358,3380,52,42,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1489,1421927452,59.166.0.1,55263,149.171.126.7,143,tcp,-,FIN,7.638012,7810,14540,122,126,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-1490,1421927452,59.166.0.3,12034,149.171.126.3,25,tcp,smtp,FIN,9.113855,37358,3380,52,42,nan,0,monitor,0.2,cached: Suspicious SMTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+1490,1421927452,59.166.0.3,12034,149.171.126.3,25,tcp,smtp,FIN,9.113855,37358,3380,52,42,nan,0,monitor,0.2,"cached: Suspicious SMTP traffic with multiple recent flows and distinct destination ports, warrant further investigation without immediate blocking or isolation.",,True
 1491,1421927452,59.166.0.2,19594,149.171.126.2,22,tcp,ssh,FIN,8.87434,5928,8114,62,60,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1492,1421927452,59.166.0.2,41067,149.171.126.7,25,tcp,smtp,FIN,8.686944,37358,3276,52,40,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1493,1421927452,192.168.241.243,49320,192.168.241.243,0,icmp,-,URH,0.0,1424,0,4,0,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
@@ -1599,7 +1599,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 1597,1421927455,59.166.0.9,46125,149.171.126.2,6881,tcp,-,FIN,1.039832,2302,34406,30,42,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1598,1421927455,59.166.0.7,32340,149.171.126.1,57291,tcp,-,FIN,0.936938,4550,72810,78,80,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1599,1421927455,59.166.0.8,21605,149.171.126.3,19696,tcp,-,FIN,0.372821,2438,18508,38,40,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-1600,1421927455,59.166.0.6,37720,149.171.126.0,80,tcp,http,FIN,1.015936,1684,10168,14,18,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+1600,1421927455,59.166.0.6,37720,149.171.126.0,80,tcp,http,FIN,1.015936,1684,10168,14,18,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 1601,1421927455,59.166.0.6,49460,149.171.126.0,1501,tcp,-,FIN,0.852841,2558,23266,40,44,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1602,1421927455,59.166.0.8,42624,149.171.126.6,48932,tcp,-,FIN,0.334903,2558,23162,40,42,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1603,1421927455,59.166.0.9,5188,149.171.126.2,6881,tcp,-,FIN,0.790962,1540,1644,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -1613,7 +1613,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 1611,1421927455,59.166.0.4,43989,149.171.126.0,21,tcp,ftp,FIN,3.178502,2934,3742,52,54,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1612,1421927455,59.166.0.0,7053,149.171.126.8,25,tcp,smtp,FIN,4.179984,37230,3276,52,40,nan,0,monitor,0.2,"cached: Suspicious SMTP traffic, but not enough evidence for immediate action.",,True
 1613,1421927456,59.166.0.6,50441,149.171.126.0,29077,tcp,-,FIN,0.039857,2438,18508,38,40,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-1614,1421927456,59.166.0.6,64311,149.171.126.0,80,tcp,http,FIN,0.020288,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+1614,1421927456,59.166.0.6,64311,149.171.126.0,80,tcp,http,FIN,0.020288,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 1615,1421927456,59.166.0.7,18272,149.171.126.6,53,udp,dns,CON,0.000924,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 1616,1421927456,59.166.0.7,60744,149.171.126.0,6881,tcp,-,FIN,0.464884,1540,1644,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1617,1421927456,59.166.0.8,27007,149.171.126.0,60825,tcp,-,FIN,0.017031,2438,18508,38,40,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -1678,7 +1678,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 1676,1421927457,59.166.0.5,6231,149.171.126.0,6881,tcp,-,FIN,0.792883,1540,1644,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1677,1421927457,59.166.0.4,42989,149.171.126.5,5190,tcp,-,FIN,0.046113,1168,2364,14,14,nan,0,monitor,0.2,"cached: Suspicious TCP FIN packet flow, but not enough evidence for immediate action.",,True
 1678,1421927457,59.166.0.5,49223,149.171.126.0,6881,tcp,-,FIN,0.676938,1540,1644,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-1679,1421927457,59.166.0.6,63906,149.171.126.0,80,tcp,http,FIN,0.050233,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+1679,1421927457,59.166.0.6,63906,149.171.126.0,80,tcp,http,FIN,0.050233,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 1680,1421927457,59.166.0.3,18023,149.171.126.9,53,udp,dns,CON,0.00111,132,164,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 1681,1421927457,59.166.0.4,23350,149.171.126.4,53,udp,dns,CON,0.001013,146,178,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 1682,1421927457,59.166.0.3,59866,149.171.126.7,6881,tcp,-,FIN,1.074585,2198,34406,28,42,nan,0,monitor,0.2,call budget exhausted: fallback,,False
@@ -1831,7 +1831,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 1829,1421927460,59.166.0.7,9581,149.171.126.8,6881,tcp,-,FIN,0.515905,1540,1644,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1830,1421927460,59.166.0.0,48954,149.171.126.8,6881,tcp,-,FIN,0.48994,1540,1644,16,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1831,1421927460,59.166.0.2,45759,149.171.126.7,6881,tcp,-,FIN,0.882756,2198,34406,28,42,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-1832,1421927460,59.166.0.3,31464,149.171.126.3,25,tcp,smtp,FIN,1.976729,37230,3380,52,42,nan,0,monitor,0.2,cached: Suspicious SMTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+1832,1421927460,59.166.0.3,31464,149.171.126.3,25,tcp,smtp,FIN,1.976729,37230,3380,52,42,nan,0,monitor,0.2,"cached: Suspicious SMTP traffic with multiple recent flows and distinct destination ports, warrant further investigation without immediate blocking or isolation.",,True
 1833,1421927460,59.166.0.5,10200,149.171.126.6,6881,tcp,-,FIN,1.029948,2198,34406,28,42,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1834,1421927460,59.166.0.7,28788,149.171.126.1,6577,tcp,ftp-data,FIN,3.653714,424,8824,8,12,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1835,1421927461,175.45.176.0,28807,149.171.126.17,80,tcp,http,FIN,0.183971,1000,268,10,6,Exploits,1,monitor,4.0,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
@@ -1899,7 +1899,7 @@ idx,Stime,srcip,sport,dstip,dsport,proto,service,state,dur,sbytes,dbytes,Spkts,D
 1897,1421927462,59.166.0.5,29724,149.171.126.8,80,tcp,http,FIN,0.060231,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 1898,1421927462,59.166.0.5,51860,149.171.126.5,111,udp,-,CON,0.00462,568,312,4,4,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 1899,1421927462,59.166.0.5,52237,149.171.126.5,31596,tcp,-,FIN,0.006654,4136,2456,18,18,nan,0,monitor,0.2,call budget exhausted: fallback,,False
-1900,1421927462,59.166.0.6,2615,149.171.126.0,80,tcp,http,FIN,0.032198,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity.,,True
+1900,1421927462,59.166.0.6,2615,149.171.126.0,80,tcp,http,FIN,0.032198,1052,824,8,10,nan,0,monitor,0.2,cached: Suspicious activity with multiple distinct destination ports and recent suspicious flow history.,,True
 1901,1421927462,59.166.0.2,53569,149.171.126.8,53,udp,dns,CON,0.001016,146,178,2,2,nan,0,ignore,0.0,not suspicious (observable heuristic),,False
 1902,1421927462,59.166.0.4,41330,149.171.126.2,80,tcp,http,FIN,0.032001,1052,824,8,10,nan,0,monitor,0.2,call budget exhausted: fallback,,False
 1903,1421927462,59.166.0.5,31780,149.171.126.5,56029,udp,-,CON,0.001645,528,304,4,4,nan,0,ignore,0.0,not suspicious (observable heuristic),,False

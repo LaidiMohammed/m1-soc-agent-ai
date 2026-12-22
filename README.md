@@ -105,8 +105,9 @@ docs/agent_design.md  formalization (PEAS), cost matrix, results
 
 Commands:
 ```bash
-python src/prepare_unsw.py --rows 20000
+python src/prepare_unsw.py --features data/unsw/NUSW-NB15_features.csv --rows 20000 --out data/unsw/unsw_nb15_slice_20k.csv
 python src/evaluate.py --csv data/unsw/unsw_nb15_slice_20k.csv --limit 2000 --agents reflex,model,llm --max-llm-calls 40
+python src/aggregate_slices.py
 ```
 
 - Data: UNSW-NB15 via https://huggingface.co/datasets/Mouwiya/UNSW-NB15 (accessed 22/12/2026,

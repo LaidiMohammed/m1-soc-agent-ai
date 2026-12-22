@@ -8,6 +8,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -98,13 +99,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", required=True, help="UNSW-NB15 CSV with official column names")
     ap.add_argument("--limit", type=int, default=2000, help="number of flows to replay")
+    ap.add_argument("--offset", type=int, default=0, help="start row after chronological sort (slice)")
     ap.add_argument("--agents", default="reflex,model,llm")
     ap.add_argument("--model", default="qwen2.5:3b")
     ap.add_argument("--max-llm-calls", type=int, default=60)
     ap.add_argument("--outdir", default=str(Path("results") / "agents"))
     args = ap.parse_args()
 
-    df = load_flows(args.csv, args.limit)
+    df = load_flows(args.csv, args.limit, args.offset)
+    input_sha256 = hashlib.sha256(Path(args.csv).read_bytes()).hexdigest()
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
 
@@ -122,6 +125,8 @@ def main() -> None:
         log.to_csv(log_path, index=False)
         s = summarize(log, agent, kind)
         s["decision_log"] = str(log_path)
+        s["slice"] = {"offset": args.offset, "limit": args.limit}
+        s["input_sha256"] = input_sha256
         summaries.append(s)
         print(f"--- {agent.name}: utility={s['utility']} mean_cost={s['mean_cost']} "
               f"attacks_ignored={s['attacks_ignored']} normals_blocked={s['normals_blocked']} "
@@ -130,7 +135,9 @@ def main() -> None:
             print(f"    llm: {s['llm']}")
 
     with open(outdir / "summary.json", "w", encoding="utf-8") as fh:
-        json.dump({"flows_replayed": int(len(df)), "csv": args.csv, "summaries": summaries}, fh, indent=2)
+        json.dump({"flows_replayed": int(len(df)), "csv": args.csv,
+                   "input_sha256": input_sha256, "offset": args.offset, "limit": args.limit,
+                   "summaries": summaries}, fh, indent=2)
     with open(outdir / "cost_matrix.json", "w", encoding="utf-8") as fh:
         json.dump(COST, fh, indent=2)
     print(f"written: {outdir / 'summary.json'}")

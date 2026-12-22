@@ -29,7 +29,7 @@ NUMERIC = [
 ]
 
 
-def load_flows(path: str, limit: int | None = None) -> pd.DataFrame:
+def load_flows(path: str, limit: int | None = None, offset: int = 0) -> pd.DataFrame:
     """Load a UNSW-NB15 CSV, sort chronologically (Stime) and coerce numeric columns."""
     df = pd.read_csv(path)
     # The official description file spells one column "ct_src_ ltm" (with a space):
@@ -39,6 +39,8 @@ def load_flows(path: str, limit: int | None = None) -> pd.DataFrame:
     if missing:
         raise SystemExit(f"missing official columns in {path}: {missing}")
     df = df.sort_values(["Stime"], kind="stable").reset_index(drop=True)
+    if offset:
+        df = df.iloc[offset:].reset_index(drop=True)
     if limit is not None:
         df = df.head(limit).copy()
     for col in NUMERIC:

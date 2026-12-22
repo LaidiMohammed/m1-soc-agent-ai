@@ -1,0 +1,58 @@
+{
+  "runs": [
+    {
+      "summary": "results\\agents\\summary.json",
+      "offset": 0,
+      "limit": 2000,
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "summary": "results\\agents_slices\\slice_2000\\summary.json",
+      "offset": 2000,
+      "limit": 2000,
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "summary": "results\\agents_slices\\slice_4000\\summary.json",
+      "offset": 4000,
+      "limit": 2000,
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    }
+  ],
+  "agents": {
+    "reflex": {
+      "utilities": [
+        -543.8,
+        -922.6,
+        -1020.2
+      ],
+      "mean": -828.87,
+      "min": -1020.2,
+      "max": -543.8,
+      "range": 476.4
+    },
+    "model": {
+      "utilities": [
+        -5563.6,
+        -5597.0,
+        -5482.0
+      ],
+      "mean": -5547.53,
+      "min": -5597.0,
+      "max": -5482.0,
+      "range": 115.0
+    },
+    "llm": {
+      "utilities": [
+        -598.2,
+        -769.0,
+        -904.8
+      ],
+      "mean": -757.33,
+      "min": -904.8,
+      "max": -598.2,
+      "range": 306.6
+    }
+  },
+  "note": "Small sample: 3 slices of 2 000 flows from one 20 000-flow export; no confidence interval."
+}

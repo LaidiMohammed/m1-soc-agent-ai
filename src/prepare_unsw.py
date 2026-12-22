@@ -15,12 +15,9 @@ from pathlib import Path
 
 import pandas as pd
 
-FEATURES_CSV = Path("data/unsw/NUSW-NB15_features.csv")
-
-
-def official_names() -> list[str]:
+def official_names(path: str) -> list[str]:
     """Read the official feature names (col 'Name') from the description file."""
-    desc = pd.read_csv(FEATURES_CSV, skipinitialspace=True, encoding="latin-1")
+    desc = pd.read_csv(path, skipinitialspace=True, encoding="latin-1")
     return [str(n).strip() for n in desc["Name"].tolist()]
 
 
@@ -30,8 +27,9 @@ def normalize(name: str) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--features", required=True, help="official NUSW-NB15_features.csv description file")
     ap.add_argument("--rows", type=int, default=20000, help="number of flows to export")
-    ap.add_argument("--out", default="data/unsw/unsw_nb15_slice_20k.csv")
+    ap.add_argument("--out", required=True, help="output CSV path")
     args = ap.parse_args()
 
     from datasets import load_dataset  # imported here: heavy, preparation only
@@ -40,10 +38,11 @@ def main() -> None:
     frames = [ds[split].to_pandas() for split in ds.keys()]
     df = pd.concat(frames, ignore_index=True)
 
+    names = official_names(args.features)
     # Rename to the official names from the description file
     mapping = {}
     for col in df.columns:
-        for name in official_names():
+        for name in names:
             if normalize(name) == normalize(col):
                 mapping[col] = name
                 break
@@ -54,7 +53,7 @@ def main() -> None:
     else:
         raise SystemExit("Stime column missing: cannot sort chronologically")
 
-    keep = [n for n in official_names() if n in df.columns]
+    keep = [n for n in names if n in df.columns]
     slice_df = df[keep].head(args.rows).copy()
 
     out = Path(args.out)

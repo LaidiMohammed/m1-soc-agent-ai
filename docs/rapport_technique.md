@@ -1,7 +1,7 @@
 # Rapport Technique — SOC Agent AI
 ## Agent SOC de réponse aux alertes : agents réflexe, à modèle et LLM comparés sur UNSW-NB15
 
-**Équipe :** non renseignée (`config/team.yaml`) — **Encadrant :** non renseigné — Date : 23/12/2026
+**Équipe :** Laidi Mohammed (monôme) — **Encadrant :** non renseigné — Date : 23/12/2026
 
 ---
 
@@ -108,7 +108,7 @@ normaux). Le LLM utilisé est `qwen2.5:3b` (température 0).
 - **Matrice action/réalité** (extraits) : `model` → block_src sur 1 778 normaux et 17 attaques ;
   `llm` → monitor sur 46 attaques et 1 571 normaux ; `reflex` → ignore sur 50 attaques.
 - **LLM** : 40 appels, 194 hits de cache, **0 réponse invalide** (0 %), latence moyenne
-  **5 230,7 ms**, max 6 357,8 ms, totale 209,2 s.
+  **5 451,0 ms**, max 12 421,6 ms, totale 218,0 s.
 - **HITL** : `[respond] executed 1 approved action(s); no blocking performed` ; cas local créé
   dans `results/thehive_cases.jsonl` (`web01 - T1110`), journal `results/respond_execute_approved.log`.
 
@@ -140,11 +140,24 @@ attaquant.
 > « Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity. »
 > (`qwen2.5:3b`, extrait de `results/agents/decisions_llm.csv`)
 
+#### 6.4 Trois tranches de 2 000 flux (petit échantillon)
+| Tranche (offset) | reflex | model | llm |
+|---|---:|---:|---:|
+| 0 | −543,8 | −5 563,6 | −598,2 |
+| 2 000 | −922,6 | −5 597,0 | −769,0 |
+| 4 000 | −1 020,2 | −5 482,0 | −904,8 |
+| **Moyenne** | **−828,87** | **−5 547,53** | **−757,33** |
+| **Étendue** | 476,4 | 115,0 | 306,6 |
+
+Trois tranches d'un seul export, sans intervalle de confiance : échantillon réduit.
+Le classement (reflex > llm > model) est stable sur les trois tranches
+(`results/agents_slices/slices_summary.json`).
+
 ### 7. Discussion : faits, hypothèses, limites, erreurs possibles
 
 **FAITS OBSERVÉS.** Sur 2 000 flux : utilités −543,8 / −5563,6 / −598,2 ; `model` bloque
 1 778 flux normaux ; `llm` n'ignore que 10 attaques (contre 50 pour `reflex`) ; LLM 40
-appels, 0 invalide, 5,2 s de latence moyenne ; 1 action approuvée exécutée en mode local.
+appels, 0 invalide, 5,5 s de latence moyenne ; 1 action approuvée exécutée en mode local.
 
 **Analyse des erreurs coûteuses.** `model` : 1 778 faux blocages × 3 = 5 334 points (96 %
 de son coût) ; ses seuils (8 suspects/20, 5 ports) sont trop bas face à des sources
@@ -159,7 +172,7 @@ haut débit : fenêtrage et cache sont indispensables.
 **HYPOTHÈSES.** La matrice de coût reflète un SOC réel ; les labels UNSW-NB15 sont une
 vérité-terrain raisonnable ; la séquence est représentative.
 
-**LIMITES.** Une seule séquence de 2 000 flux, sans répétition ni intervalle de confiance ;
+**LIMITES.** Trois tranches de 2 000 flux (échantillon réduit), sans intervalle de confiance ;
 coût matriciel choisi a priori ; verdicts LLM non contrôlés par un analyste ; `llm` limité à
 40 appels (reste en `monitor`). Côté Wazuh : la pile 4.14.9 a été téléchargée, le correctif
 SAN appliqué (`c00b38a`) et l'index de sécurité initialisé, mais les redémarrages du moteur

@@ -1,0 +1,165 @@
+{
+  "flows_replayed": 2000,
+  "csv": "C:\\Users\\pc\\Documents\\etude\\m1\\2P\\m1-soc-agent-ai\\data\\unsw\\unsw_nb15_slice_20k.csv",
+  "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a",
+  "offset": 2000,
+  "limit": 2000,
+  "summaries": [
+    {
+      "agent": "reflex",
+      "flows": 2000,
+      "attack_flows": 93,
+      "normal_flows": 1907,
+      "total_cost": 922.6,
+      "utility": -922.6,
+      "mean_cost": 0.4613,
+      "action_counts": {
+        "ignore": 1789,
+        "monitor": 211,
+        "block_src": 0,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 85,
+          "normal": 1704
+        },
+        "monitor": {
+          "attack": 8,
+          "normal": 203
+        },
+        "block_src": {
+          "attack": 0,
+          "normal": 0
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 85,
+      "normals_blocked": 0,
+      "normals_isolated": 0,
+      "attacks_blocked": 0,
+      "decision_log": "C:\\Users\\pc\\Documents\\etude\\m1\\2P\\m1-soc-agent-ai\\results\\agents_slices\\slice_2000\\decisions_reflex.csv",
+      "slice": {
+        "offset": 2000,
+        "limit": 2000
+      },
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "agent": "model",
+      "flows": 2000,
+      "attack_flows": 93,
+      "normal_flows": 1907,
+      "total_cost": 5597.0,
+      "utility": -5597.0,
+      "mean_cost": 2.7985,
+      "action_counts": {
+        "ignore": 67,
+        "monitor": 98,
+        "block_src": 1835,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 8,
+          "normal": 59
+        },
+        "monitor": {
+          "attack": 28,
+          "normal": 70
+        },
+        "block_src": {
+          "attack": 57,
+          "normal": 1778
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 8,
+      "normals_blocked": 1778,
+      "normals_isolated": 0,
+      "attacks_blocked": 57,
+      "decision_log": "C:\\Users\\pc\\Documents\\etude\\m1\\2P\\m1-soc-agent-ai\\results\\agents_slices\\slice_2000\\decisions_model.csv",
+      "slice": {
+        "offset": 2000,
+        "limit": 2000
+      },
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "agent": "llm",
+      "flows": 2000,
+      "attack_flows": 93,
+      "normal_flows": 1907,
+      "total_cost": 769.0,
+      "utility": -769.0,
+      "mean_cost": 0.3845,
+      "action_counts": {
+        "ignore": 561,
+        "monitor": 1431,
+        "block_src": 8,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 17,
+          "normal": 544
+        },
+        "monitor": {
+          "attack": 76,
+          "normal": 1355
+        },
+        "block_src": {
+          "attack": 0,
+          "normal": 8
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 17,
+      "normals_blocked": 8,
+      "normals_isolated": 0,
+      "attacks_blocked": 0,
+      "llm": {
+        "model": "qwen2.5:3b",
+        "calls": 40,
+        "cached": 184,
+        "invalid": 0,
+        "invalid_rate": 0.0,
+        "latency_ms_total": 194224.6,
+        "latency_ms_mean": 4855.6,
+        "latency_ms_max": 6022.3,
+        "max_calls": 40,
+        "cooldown_flows": 3
+      },
+      "decision_log": "C:\\Users\\pc\\Documents\\etude\\m1\\2P\\m1-soc-agent-ai\\results\\agents_slices\\slice_2000\\decisions_llm.csv",
+      "slice": {
+        "offset": 2000,
+        "limit": 2000
+      },
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    }
+  ]
+}

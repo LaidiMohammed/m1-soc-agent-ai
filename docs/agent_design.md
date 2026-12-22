@@ -51,8 +51,20 @@ Latence et coût mesurés à chaque appel.
 | `model` | −5563,6 | 2,7818 | 7 | **1778** | ignore 100, monitor 105, block_src 1795 |
 | `llm` | −598,2 | 0,2991 | **10** | 0 | ignore 383, monitor 1617 |
 
-LLM : 40 appels, 194 cache hits, 0 réponse invalide (taux 0 %), latence moyenne
-5 230,7 ms, max 6 357,8 ms, totale 209,2 s.
+LLM (tranche 0-2 000) : 40 appels, 194 cache hits, 0 réponse invalide (taux 0 %),
+latence moyenne 5 451,0 ms, max 12 421,6 ms, totale 218,0 s.
+
+### Trois tranches de 2 000 flux (petit échantillon)
+| Tranche (offset) | reflex | model | llm | LLM appels / invalides / latence moy. |
+|---|---:|---:|---:|---|
+| 0 | −543,8 | −5 563,6 | −598,2 | 40 / 0 / 5 451,0 ms |
+| 2 000 | −922,6 | −5 597,0 | −769,0 | 40 / 0 / 4 855,6 ms |
+| 4 000 | −1 020,2 | −5 482,0 | −904,8 | 40 / 0 / 5 020,3 ms |
+| **Moyenne** | **−828,87** | **−5 547,53** | **−757,33** |  |
+| **Étendue** | 476,4 | 115,0 | 306,6 |  |
+
+Petit échantillon : trois tranches d'un seul export de 20 000 flux, sans intervalle de
+confiance. Le classement est stable (reflex > llm > model en utilité) sur les trois tranches.
 
 ## 7. Analyse des erreurs coûteuses
 - `model` : 1 778 faux blocages × 3 = 5 334 points, soit 96 % de son coût. Ses seuils
@@ -70,6 +82,6 @@ re-calibré. Le LLM ne peut pas traiter chaque flux à haut débit (5,2 s/appel)
 fenêtrage et le cache sont indispensables.
 
 ## 9. Limites
-Une seule séquence de 2 000 flux ; pas de répétition ni d'intervalle de confiance ; coût
-matriciel choisi a priori ; verdicts LLM non contrôlés par un analyste ; l'agent LLM est
-limité à 40 appels (le reste du temps il retombe sur `monitor`).
+Une seule séquence par tranche : trois tranches de 2 000 flux (échantillon réduit), sans
+intervalle de confiance ; coût matriciel choisi a priori ; verdicts LLM non contrôlés par un
+analyste ; l'agent LLM est limité à 40 appels (le reste du temps il retombe sur `monitor`).
