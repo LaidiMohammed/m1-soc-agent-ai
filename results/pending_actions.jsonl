@@ -1,0 +1,1 @@
+{"block_id": "2026-12-21T09:23:39|web01", "title": "SOC case: web01 - T1110", "description": "Multiple failed SSH login attempts from a single source IP indicate a brute force attack.", "severity": 4, "tags": ["soc-agent", "true_positive"], "recommended_action": "Block the source IP and reset the SSH service to prevent further brute force attempts."}

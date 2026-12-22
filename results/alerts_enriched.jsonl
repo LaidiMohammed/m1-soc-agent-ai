@@ -1,0 +1,1 @@
+{"received_at": "2026-12-21T09:23:39", "level": 12, "alert": {"rule": {"level": 12, "description": "SSH brute force"}, "agent": {"name": "web01"}, "data": {"srcip": "192.168.56.100"}}, "iocs": {"ips": ["192.168.56.100"], "hashes": [], "domains": []}, "ip_reputation": {"192.168.56.100": "unknown"}, "hash_reputation": {}}

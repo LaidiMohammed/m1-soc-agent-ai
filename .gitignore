@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Never reference external/USB storage in this repository
+ollama_models/
+pip_cache/
+docker/
+E:/

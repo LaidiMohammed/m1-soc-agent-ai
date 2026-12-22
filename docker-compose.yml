@@ -1,0 +1,61 @@
+services:
+  wazuh-indexer:
+    image: wazuh/wazuh-indexer:4.14.9
+    hostname: wazuh-indexer
+    environment:
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+      - "bootstrap.password=***REMOVED***"
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    ports:
+      - "127.0.0.1:9200:9200"
+
+  wazuh-manager:
+    image: wazuh/wazuh-manager:4.14.9
+    hostname: wazuh-manager
+    depends_on:
+      - wazuh-indexer
+    ports:
+      - "127.0.0.1:1514:1514/udp"
+      - "127.0.0.1:1515:1515"
+      - "127.0.0.1:55000:55000"
+
+  wazuh-dashboard:
+    image: wazuh/wazuh-dashboard:4.14.9
+    hostname: wazuh-dashboard
+    depends_on:
+      - wazuh-indexer
+    environment:
+      - "OPENSEARCH_JAVA_OPTS=-Xms256m -Xmx256m"
+    ports:
+      - "127.0.0.1:5601:5601"
+
+  n8n:
+    image: n8nio/n8n:latest
+    environment:
+      - "TZ=UTC"
+      - "N8N_SECURE_COOKIE=false"
+    ports:
+      - "127.0.0.1:15678:5678"
+
+  thehive:
+    image: strangebee/thehive:5
+    depends_on:
+      - cortex
+    ports:
+      - "127.0.0.1:9000:9000"
+
+  cortex:
+    image: thehiveproject/cortex:latest
+    ports:
+      - "127.0.0.1:9001:9001"
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - "C:/Users/pc/.ollama:/root/.ollama"
+    ports:
+      - "127.0.0.1:11435:11434"
+    profiles:
+      - optional-local-ollama
