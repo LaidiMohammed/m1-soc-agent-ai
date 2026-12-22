@@ -1,57 +1,73 @@
-# FICHE TECHNIQUE — SOC Agent AI
+# FICHE TECHNIQUE « PRO » — SOC Agent AI
 
-**Matière :** M1 Cybersécurité — Piratage Éthique / SOC
-**Équipe :** [à compléter] — **Encadrant :** [à compléter]
-**Date :** 21/12/2026
+## 1. Identité du projet
+- **Titre :** Tri automatisé d'alertes Wazuh par LLM local avec validation humaine (HITL)
+- **Matière :** M1 Cybersécurité — Piratage Éthique / SOC
+- **Équipe :** [à compléter] · **Encadrant :** [à compléter]
+- **Date :** 22/12/2026
+- **Dépôt :** `m1-soc-agent-ai` (privé) · **Dashboard :** `http://127.0.0.1:8503`
 
-## 1. Objectif
-Construire un agent SOC minimal qui reçoit des alertes Wazuh, les enrichit,
-produit un verdict à l'aide d'un LLM local, puis soumet toute action risquée à
-une validation humaine avant exécution. Aucune action de blocage n'est
-automatique.
+## 2. Objectif
+Construire un **agent SOC minimal** : une alerte Wazuh est reçue par webhook, filtrée, enrichie, soumise à un LLM local qui rend un verdict JSON (verdict, confiance, technique MITRE, gravité), puis présentée à un opérateur qui décide de l'action. **Aucune action de blocage n'est automatique.**
 
-## 2. Environnement et ressources
+## 3. Contexte et problématique
+Un SOC reçoit plus d'alertes qu'une équipe L1 ne peut en traiter manuellement. La question posée : un LLM local peut-il produire un verdict exploitable **sans faire sortir les données du laboratoire**, tout en conservant un contrôle humain obligatoire sur les actions à risque ?
+
+## 4. Périmètre et cadre
+- **Périmètre :** laboratoire local ; alertes simulées réalistes ou alertes Wazuh du labo ; aucune cible réelle.
+- **Flux :** `simulate_alerts.py` → webhook Flask `127.0.0.1:8000` → enrichissement → triage Ollama → dashboard Streamlit.
+- **Filtres :** niveau de règle ≥ 10 ; déduplication 10 s sur la clé `(rule.id, srcip)`.
+- **HITL :** boutons `Approve` / `Reject` ; `respond.py --execute-approved` ne traite que les décisions enregistrées.
+
+## 5. Architecture et environnement technique
 | Composant | Version / référence | Rôle |
 |---|---|---|
-| Wazuh | 4.14.9 (manager, indexer, dashboard) | collecte et règles d'alerte |
-| n8n | n8nio/n8n:latest | orchestration webhook (défini dans Compose) |
-| Ollama | deepseek-r1:8b, http://127.0.0.1:11434 | verdict JSON local |
-| TheHive / Cortex | strangebee/thehive:5 / cortex:latest | gestion de cas |
+| Wazuh | 4.14.9 (manager, indexer, dashboard) | collecte et règles d'alerte (compose validé) |
+| Ollama | `qwen2.5:7b` (local, 127.0.0.1:11434) | verdict JSON local |
 | Python | 3.12.10 — Flask 3.1.3, requests 2.31.0, pandas 3.1.2, Streamlit 1.68.0 | pipeline et UI |
-| Matériel | HP EliteBook R7 5850U, 16 Go RAM | exécution locale |
+| n8n / TheHive / Cortex | images définies dans Compose | orchestration et gestion de cas |
+| Matériel | HP EliteBook R7 5850U, 16 Go RAM, CPU uniquement | exécution locale |
 
-Wazuh all-in-one nécessite environ 4 vCPU, 8 Go de RAM et 50 Go de disque ; la
-machine dispose de 16 Go, ce qui permet un labo combiné mais reste tendu. Le
-pipeline Python a été validé avec une alerte simulée, sans démarrer la pile
-Wazuh complète.
+Modules : `ingest.py` (webhook et déduplication), `enrich.py` (IOC IP/hash/domaines), `triage.py` (prompt Ollama, JSON strict, retry unique), `respond.py` (candidats d'action), `ui/app.py` (dashboard), `simulate_alerts.py` (9 alertes de test).
 
-## 3. Méthodologie — 40 % théorie / 60 % pratique
+## 6. Données et sources
+- `results/alerts_received.jsonl` : les 9 alertes reçues avec leur `status` (accepted / rejected_low_level / duplicate).
+- `results/alerts_triaged.jsonl` : les 7 verdicts LLM complets (`verdict`, `confidence`, `mitre_technique`, `mitre_tactic`, `why`, `recommended_action`, `severity`).
+- `results/pending_actions.jsonl`, `results/high_severity_alerts.jsonl`, `results/approvals.jsonl` (écrit par l'UI après décision).
+- Adresses de documentation RFC 5737 (`203.0.113.0/24`, `198.51.100.0/24`) et réseau de labo `192.168.56.0/24`.
+
+## 7. Méthodologie (40 % théorie / 60 % pratique)
 | Phase | Nature | Poids | Contenu |
 |---|---|---:|---|
 | Tri SOC, MITRE ATT&CK, HITL, Agent vs SOAR | Théorie | 40 % | Concepts et limites |
-| `ingest.py` | Pratique | 15 % | Webhook, déduplication 10 s, filtre niveau >= 10 |
-| `enrich.py` | Pratique | 15 % | IOC IP/hash/domaines, réputation ou `unknown` |
-| `triage.py` | Pratique | 15 % | Prompt Ollama, JSON strict, retry unique |
-| `respond.py` + UI | Pratique | 15 % | Candidats d'action, Approve/Reject, cas TheHive |
+| `ingest.py` + `simulate_alerts.py` | Pratique | 15 % | Webhook, déduplication, filtre de niveau |
+| `enrich.py` | Pratique | 10 % | IOC, réputation ou `unknown` |
+| `triage.py` | Pratique | 20 % | Prompt Ollama, JSON strict, retry |
+| `respond.py` + `ui/app.py` | Pratique | 15 % | Candidats d'action, Approve/Reject, graphiques |
+| **Total** | | **100 %** | **40 % théorie / 60 % pratique** |
 
-## 4. Livrables attendus
-- `docker-compose.yml` (pile complète).
-- Pipeline Python exécutable sur alerte simulée.
-- Tableau de bord Streamlit avec validation humaine.
-- `docs/rapport_technique.md` et son PDF.
+## 8. Résultats clés (22/12/2026)
+- **Ingestion :** 9 alertes envoyées → 1 rejetée (`rule.level = 5 < 10`), 1 dédupliquée (même `rule.id=5710` et `srcip=203.0.113.50` dans la fenêtre de 10 s), **7 triées**.
+- **Verdicts :** 4 `true_positive`, 2 `false_positive`, 1 `needs_investigation` (**7/7 conformes aux verdicts attendus** de `simulate_alerts.py`).
+- **Gravités :** {2: 2, 3: 1, 4: 3, 5: 1} ; **confiance** min 65 / médiane 85 / max 95.
+- **MITRE :** T1110 (Credential Access), T1016 (Reconnaissance), T1021.004 (Lateral Movement), T1003 (Lateral Movement) ; 2 identifiants diffèrent de l'attendu, ce qui montre que la technique doit être vérifiée par un analyste.
+- **Modèle :** `qwen2.5:7b` local ; `deepseek-r1:8b` mesuré à **329 s** pour un JSON trivial sur CPU.
+- **Actions :** 4 candidats produits, **0 exécuté** (règle HITL respectée).
+- **Wazuh :** 3 images 4.14.9 tirées (7,51 Go), Compose validé, mais certificat TLS intégré `demo.indexer` et saturation du VHDX Docker → **aucune alerte Wazuh réelle capturée**.
+- Rapport détaillé : `docs/rapport_technique.pdf` (5 pages).
 
-## 5. Résultats mesurés (22/12/2026)
-- 9 alertes simulées envoyées : 7 acceptées, 1 rejetée (`level < 10`), 1 dédupliquée.
-- Verdicts : 4 `true_positive`, 2 `false_positive`, 1 `needs_investigation` (7/7 conformes aux attentes).
-- Gravités : {2: 2, 3: 1, 4: 3, 5: 1} ; confiance min 65 / médiane 85 / max 95.
-- Techniques MITRE : T1110, T1016, T1021.004, T1003 ; tactiques : Credential Access, Reconnaissance, Lateral Movement, Exfiltration.
-- Modèle : `qwen2.5:7b` local (`deepseek-r1:8b` mesuré à 329 s pour un JSON trivial sur CPU).
-- 4 actions candidates, 0 exécutée (HITL).
-- Intégration Wazuh : 3 images 4.14.9 tirées, Compose validé, mais certificat TLS `demo.indexer` et saturation du VHDX Docker → pas d'alerte Wazuh réelle capturée.
-- Détail complet : `docs/rapport_technique.md` ; données : `results/*.jsonl`.
+## 9. Reproductibilité et limites
+**Reproductibilité :** versions épinglées dans `src/requirements.txt`, ports dans `docker-compose.yml` et `docker/wazuh-compose.yml`, modèle et prompt versionnés dans `triage.py` ; sorties régénérables par `python src/ingest.py &`, `python src/simulate_alerts.py`, `python src/triage.py`, `python src/respond.py`.
 
-## 6. Consignes éthiques impératives
-- Laboratoire host-only ; aucune cible réelle ou production.
-- Aucune action de blocage automatique ; HITL obligatoire.
-- Aucune donnée d'alerte envoyée à un service externe (LLM local).
-- Sans clé API, la réputation est `unknown` : jamais de valeur inventée.
+**Limites :** les verdicts attendus constituent la vérité-terrain de l'analyste, non vérifiée par une source externe ; alertes simulées qui ne valident ni le parallélisme ni la charge d'un SOC réel ; chaîne Wazuh → webhook → LLM non démontrée en conditions réelles ; sans clés API, la réputation reste `unknown` ; le chemin `--execute-approved` n'a pas été exercé sur un cas approuvé.
+
+## 10. Éthique
+- Données : alertes simulées réalistes (pas de logs de production).
+- LLM : Ollama local, aucun envoi cloud.
+- HITL : toute action passe par validation humaine.
+- Wazuh : config validée, non exploité sur système réel.
+
+## 11. Contacts et liens
+- Repo : https://github.com/LaidiMohammed/m1-soc-agent-ai (PRIVATE)
+- Dashboard : http://127.0.0.1:8503
+- Rapport : `docs/rapport_technique.pdf` (5 pages) · Fiche : `docs/fiche_technique.pdf`
