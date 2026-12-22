@@ -40,10 +40,15 @@ Wazuh complète.
 - Tableau de bord Streamlit avec validation humaine.
 - `docs/rapport_technique.md` et son PDF.
 
-## 5. Résultats mesurés
-Voir `docs/rapport_technique.md` : toutes les valeurs proviennent des fichiers
-`results/alerts_received.jsonl`, `alerts_enriched.jsonl`, `alerts_triaged.jsonl`
-et `approvals.jsonl`.
+## 5. Résultats mesurés (22/12/2026)
+- 9 alertes simulées envoyées : 7 acceptées, 1 rejetée (`level < 10`), 1 dédupliquée.
+- Verdicts : 4 `true_positive`, 2 `false_positive`, 1 `needs_investigation` (7/7 conformes aux attentes).
+- Gravités : {2: 2, 3: 1, 4: 3, 5: 1} ; confiance min 65 / médiane 85 / max 95.
+- Techniques MITRE : T1110, T1016, T1021.004, T1003 ; tactiques : Credential Access, Reconnaissance, Lateral Movement, Exfiltration.
+- Modèle : `qwen2.5:7b` local (`deepseek-r1:8b` mesuré à 329 s pour un JSON trivial sur CPU).
+- 4 actions candidates, 0 exécutée (HITL).
+- Intégration Wazuh : 3 images 4.14.9 tirées, Compose validé, mais certificat TLS `demo.indexer` et saturation du VHDX Docker → pas d'alerte Wazuh réelle capturée.
+- Détail complet : `docs/rapport_technique.md` ; données : `results/*.jsonl`.
 
 ## 6. Consignes éthiques impératives
 - Laboratoire host-only ; aucune cible réelle ou production.

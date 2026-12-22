@@ -1,7 +1,8 @@
-"""Flask webhook that receives Wazuh alerts and filters them.
+"""Flask webhook that receives Wazuh alerts, filters and deduplicates them.
 
-Deduplicates identical alerts within a 10-second sliding window and keeps only
-rule.level >= 10. Appends accepted alerts to results/alerts_received.jsonl.
+Dedup key = (rule.id, data.srcip) within a 10-second sliding window.
+All 9 inbound records are written to results/alerts_received.jsonl with a
+`status` field: accepted | rejected_low_level | duplicate.
 """
 from __future__ import annotations
 
@@ -22,13 +23,13 @@ app = Flask(__name__)
 recent: deque[tuple[float, str]] = deque()
 
 
-def is_duplicate(payload: str, now: float) -> bool:
-    """Return True if the same payload was seen in the last 10 seconds."""
+def dedup(key: str, now: float) -> bool:
+    """Return True if key was seen within the sliding window."""
     while recent and now - recent[0][0] > WINDOW_SECONDS:
         recent.popleft()
-    if any(seen_payload == payload for _, seen_payload in recent):
+    if any(seen == key for _, seen in recent):
         return True
-    recent.append((now, payload))
+    recent.append((now, key))
     return False
 
 
@@ -38,24 +39,31 @@ def webhook():
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return jsonify({"status": "rejected", "reason": "invalid JSON"}), 400
-    level = int(data.get("rule", {}).get("level", 0))
-    if level < MIN_LEVEL:
-        return jsonify({"status": "rejected", "reason": f"level {level} < {MIN_LEVEL}"}), 200
 
-    raw = json.dumps(data, sort_keys=True)
+    level = int(data.get("rule", {}).get("level", 0))
+    rule_id = str(data.get("rule", {}).get("id", ""))
+    srcip = str(data.get("data", {}).get("srcip", ""))
+    key = f"{rule_id}|{srcip}"
     now = time.time()
-    if is_duplicate(raw, now):
-        return jsonify({"status": "duplicate"}), 200
+
+    if level < MIN_LEVEL:
+        status = "rejected_low_level"
+    elif dedup(key, now):
+        status = "duplicate"
+    else:
+        status = "accepted"
 
     RESULTS.mkdir(parents=True, exist_ok=True)
     record = {
         "received_at": time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(now)),
         "level": level,
+        "status": status,
+        "dedup_key": key,
         "alert": data,
     }
     with OUTPUT.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
-    return jsonify({"status": "stored", "level": level}), 200
+    return jsonify({"status": status, "level": level, "key": key}), 200
 
 
 if __name__ == "__main__":

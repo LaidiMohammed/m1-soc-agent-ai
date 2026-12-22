@@ -51,6 +51,28 @@ Alerts with `rule.level < 10` are rejected; identical alerts within 10 seconds
 are deduplicated. Without `ABUSEIPDB_API_KEY` / `VIRUSTOTAL_API_KEY`, reputation
 is written as `"unknown"` — never guessed.
 
+## Dashboard
+
+```bash
+pip install -r src/requirements.txt
+streamlit run ui/app.py
+# http://localhost:8501 (dark theme)
+```
+
+Features: verdict and severity bar charts, MITRE techniques table, metric cards
+(total, true positives, false positives, pending approvals, average confidence),
+colour-coded severity, Approve/Reject buttons, CSV download, Refresh.
+
+## Evaluation results (9 simulated alerts)
+
+7 accepted, 1 rejected (`level < 10`), 1 deduplicated; verdicts 4 true_positive /
+2 false_positive / 1 needs_investigation (7/7 expected); severity {2:2, 3:1, 4:3, 5:1};
+confidence 65 / 85 / 95; MITRE T1110, T1016, T1021.004, T1003. Local model used:
+`qwen2.5:7b` (`deepseek-r1:8b` took 329 s for a trivial JSON prompt on CPU;
+override with `--model deepseek-r1:8b`). Wazuh 4.14.9 images pulled and compose
+validated, but integration blocked by TLS cert `demo.indexer` and Docker VHDX
+saturation — documented in `docs/rapport_technique.md`.
+
 ## Résultats mesurés
 
 Measured on 2026-12-21 with the simulated alert above: 1 alert stored, 1 low-level
