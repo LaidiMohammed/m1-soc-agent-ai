@@ -64,7 +64,9 @@ latence moyenne 5 451,0 ms, max 12 421,6 ms, totale 218,0 s.
 | **Étendue** | 476,4 | 115,0 | 306,6 |  |
 
 Petit échantillon : trois tranches d'un seul export de 20 000 flux, sans intervalle de
-confiance. Le classement est stable (reflex > llm > model en utilité) sur les trois tranches.
+confiance. Le classement varie selon la tranche : le réflexe gagne en tranche 0, le LLM
+sur les tranches 2 000 et 4 000 ; en moyenne LLM (−757,33) > réflexe (−828,87) > modèle
+(−5 547,53).
 
 ## 7. Analyse des erreurs coûteuses
 - `model` : 1 778 faux blocages × 3 = 5 334 points, soit 96 % de son coût. Ses seuils

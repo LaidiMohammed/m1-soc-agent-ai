@@ -150,7 +150,9 @@ attaquant.
 | **Étendue** | 476,4 | 115,0 | 306,6 |
 
 Trois tranches d'un seul export, sans intervalle de confiance : échantillon réduit.
-Le classement (reflex > llm > model) est stable sur les trois tranches
+Le classement varie selon la tranche : le réflexe gagne en tranche 0 (−543,8 vs −598,2
+pour le LLM), le LLM gagne sur les tranches 2 000 et 4 000 ; en moyenne
+LLM (−757,33) > réflexe (−828,87) > modèle (−5 547,53)
 (`results/agents_slices/slices_summary.json`).
 
 ### 7. Discussion : faits, hypothèses, limites, erreurs possibles
