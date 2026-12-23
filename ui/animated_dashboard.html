@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent SOC IA · comparaison des agents</title>
+<style>
+:root{--bg:#06080f;--panel:#0c1222;--line:#1b2640;--text:#e7ecf8;--muted:#8794b3;
+--refl:#38bdf8;--model:#fb7185;--llm:#a3e635;--amber:#fbbf24;--violet:#c084fc;--ok:#34d399}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif}
+body{background:radial-gradient(1000px 600px at 0% 0%,rgba(56,189,248,.10),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(192,132,252,.10),transparent 60%),var(--bg);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 32px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:22px}
+h1 small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:4px}
+.hitl{font-size:12px;color:var(--ok);border:1px solid rgba(52,211,153,.35);padding:7px 12px;border-radius:999px;background:rgba(52,211,153,.08)}
+main{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:24px 32px 40px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;opacity:0;transform:translateY(14px);animation:rise .7s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.card h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.kpi .v{font-size:36px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:3px}
+/* utility bars (negative values drawn from the right) */
+.u{margin:14px 0}
+.u .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.u .row b{font-variant-numeric:tabular-nums}
+.u .trk{height:18px;background:#0a0f1c;border:1px solid var(--line);border-radius:9px;overflow:hidden;position:relative}
+.u .fill{position:absolute;right:0;top:0;bottom:0;width:0;border-radius:9px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.note{color:var(--muted);font-size:12px;margin-top:8px}
+/* stacked actions */
+.stack{margin:14px 0}
+.stack .lab{font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between}
+.seg{display:flex;height:22px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.seg div{height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;font-size:11px;color:#06080f;font-weight:700;white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.7px}
+tbody tr{opacity:0;animation:rise .5s forwards}
+tbody tr:nth-child(1){animation-delay:.4s}tbody tr:nth-child(2){animation-delay:.55s}tbody tr:nth-child(3){animation-delay:.7s}
+.bad{color:#fda4af;font-weight:700}.good{color:#86efac;font-weight:700}
+/* slices svg */
+.chart{width:100%;height:230px}
+.chart polyline{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2s .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chart circle{opacity:0;animation:fadeIn .4s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.chart text{fill:var(--muted);font-size:11px}
+/* hitl pipeline */
+.flow{display:flex;align-items:stretch;gap:0}
+.stp{flex:1;border:1px solid var(--line);background:#0a1020;border-radius:12px;padding:12px;font-size:12.5px;text-align:center;position:relative}
+.stp b{display:block;font-size:13px;margin-bottom:4px}
+.arrow{width:34px;display:flex;align-items:center;justify-content:center;color:var(--muted);position:relative}
+.arrow::before{content:"";position:absolute;left:0;right:6px;top:50%;height:2px;background:linear-gradient(90deg,var(--line),var(--ok));overflow:hidden}
+.arrow::after{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:run 2.4s linear infinite}
+@keyframes run{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 8px);opacity:0}}
+.stp.hot{border-color:rgba(52,211,153,.5);box-shadow:0 0 22px rgba(52,211,153,.12)}
+/* log */
+.log{background:#04070d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:Consolas,monospace;font-size:12.5px;line-height:1.75;color:#b5c2de;min-height:120px}
+.log div{opacity:0;animation:rise .4s forwards;white-space:pre-wrap}
+.g{color:var(--ok)}.y{color:var(--amber)}.c{color:var(--refl)}
+@media (max-width:1000px){.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.flow{flex-direction:column}.arrow{width:auto;height:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,tbody tr,.log div,.chart polyline{opacity:1;transform:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent SOC IA — réflexe, à modèle, LLM<small>Rejeu de 2 000 flux UNSW-NB15 · 56 attaques · action journalisée, jamais exécutée</small></h1>
+  <span class="hitl">HITL actif · aucune action de blocage exécutée</span>
+</header>
+
+<main>
+  <section class="card s3 kpi" style="animation-delay:.05s"><div class="v">2 000</div><div class="l">Flux rejoués (même séquence)</div></section>
+  <section class="card s3 kpi" style="animation-delay:.12s"><div class="v" style="color:var(--violet)">56</div><div class="l">Attaques dans la séquence</div></section>
+  <section class="card s3 kpi" style="animation-delay:.19s"><div class="v" style="color:var(--llm)">40</div><div class="l">Appels LLM (budget max 40)</div></section>
+  <section class="card s3 kpi" style="animation-delay:.26s"><div class="v" style="color:var(--amber)">0</div><div class="l">Réponses LLM invalides</div></section>
+
+  <section class="card s7" style="animation-delay:.3s">
+    <h2>Utilité (plus proche de 0 = meilleur)</h2>
+    <div class="u"><div class="row"><span style="color:var(--refl)">Réflexe (règles)</span><b>−543,8</b></div><div class="trk"><div class="fill" data-w="9" style="background:linear-gradient(270deg,var(--refl),#0ea5e9)"></div></div></div>
+    <div class="u"><div class="row"><span style="color:var(--llm)">LLM (qwen2.5:3b)</span><b>−598,2</b></div><div class="trk"><div class="fill" data-w="10" style="background:linear-gradient(270deg,var(--llm),#65a30d)"></div></div></div>
+    <div class="u"><div class="row"><span style="color:var(--model)">À modèle (état par source)</span><b>−5 563,6</b></div><div class="trk"><div class="fill" data-w="93" style="background:linear-gradient(270deg,var(--model),#e11d48)"></div></div></div>
+    <div class="note">Échelle linéaire : la barre de l'agent à modèle est 10 fois plus longue. Utilité = −Σ coûts (matrice de coûts justifiée dans docs/agent_design.md).</div>
+  </section>
+
+  <section class="card s5" style="animation-delay:.36s">
+    <h2>Trois tranches de 2 000 flux</h2>
+    <svg class="chart" viewBox="0 0 420 230" preserveAspectRatio="none">
+      <g stroke="#1b2640"><line x1="40" y1="20" x2="410" y2="20"/><line x1="40" y1="108" x2="410" y2="108"/><line x1="40" y1="179" x2="410" y2="179"/></g>
+      <text x="4" y="24">−500</text><text x="4" y="112">−3 000</text><text x="4" y="183">−5 000</text>
+      <text x="60" y="222">tranche 0</text><text x="200" y="222">2 000</text><text x="340" y="222">4 000</text>
+      <polyline stroke="#38bdf8" points="60,21.5 200,34.9 340,38.4"/>
+      <polyline stroke="#a3e635" points="60,23.5 200,29.5 340,34.3" style="animation-delay:.7s"/>
+      <polyline stroke="#fb7185" points="60,198.8 200,199.9 340,195.9" style="animation-delay:.9s"/>
+      <circle cx="60" cy="21.5" r="4" fill="#38bdf8" style="animation-delay:1.8s"/><circle cx="200" cy="34.9" r="4" fill="#38bdf8" style="animation-delay:1.8s"/><circle cx="340" cy="38.4" r="4" fill="#38bdf8" style="animation-delay:1.8s"/>
+      <circle cx="60" cy="23.5" r="4" fill="#a3e635" style="animation-delay:1.9s"/><circle cx="200" cy="29.5" r="4" fill="#a3e635" style="animation-delay:1.9s"/><circle cx="340" cy="34.3" r="4" fill="#a3e635" style="animation-delay:1.9s"/>
+      <circle cx="60" cy="198.8" r="4" fill="#fb7185" style="animation-delay:2s"/><circle cx="200" cy="199.9" r="4" fill="#fb7185" style="animation-delay:2s"/><circle cx="340" cy="195.9" r="4" fill="#fb7185" style="animation-delay:2s"/>
+    </svg>
+    <div class="legend"><span><span class="sw" style="background:var(--refl)"></span>Réflexe · moy. −828,9</span><span><span class="sw" style="background:var(--llm)"></span>LLM · moy. −757,3</span><span><span class="sw" style="background:var(--model)"></span>Modèle · moy. −5 547,5</span></div>
+    <div class="note">Petit échantillon : une seule séquence découpée en trois tranches, sans intervalle de confiance. Le classement réflexe / LLM change d'une tranche à l'autre.</div>
+  </section>
+
+  <section class="card s12" style="animation-delay:.42s">
+    <h2>Répartition des actions choisies (2 000 flux)</h2>
+    <div class="stack"><div class="lab"><span>Réflexe</span><span class="note">50 attaques ignorées</span></div>
+      <div class="seg"><div data-w="94.75" style="background:#38bdf8">ignore 1 895</div><div data-w="5.25" style="background:#7dd3fc">monitor 105</div></div></div>
+    <div class="stack"><div class="lab"><span>À modèle</span><span class="note">1 778 normaux bloqués</span></div>
+      <div class="seg"><div data-w="89.75" style="background:#fb7185">block_src 1 795</div><div data-w="5" style="background:#fda4af">monitor 105</div><div data-w="5" style="background:#fecdd3">ignore 100</div></div></div>
+    <div class="stack"><div class="lab"><span>LLM</span><span class="note">10 attaques ignorées</span></div>
+      <div class="seg"><div data-w="19.15" style="background:#a3e635">ignore 383</div><div data-w="80.85" style="background:#bef264">monitor 1 617</div></div></div>
+    <div class="legend"><span><span class="sw" style="background:#fb7185"></span>block_src (bloque une source)</span><span><span class="sw" style="background:#bef264"></span>monitor (surveille)</span><span><span class="sw" style="background:#38bdf8"></span>ignore</span></div>
+  </section>
+
+  <section class="card s6" style="animation-delay:.48s">
+    <h2>Erreurs coûteuses</h2>
+    <table>
+      <thead><tr><th>Agent</th><th>Attaques ignorées</th><th>Normaux bloqués</th><th>Coût moyen</th></tr></thead>
+      <tbody>
+        <tr><td>Réflexe</td><td class="bad">50</td><td class="good">0</td><td>0,2719</td></tr>
+        <tr><td>À modèle</td><td class="good">7</td><td class="bad">1 778</td><td>2,7818</td></tr>
+        <tr><td>LLM</td><td class="bad">10</td><td class="good">0</td><td>0,2991</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Le modèle à état bloque 96 % de son coût sur des sources légitimes très actives : seuils trop bas, à recalibrer.</div>
+  </section>
+
+  <section class="card s6" style="animation-delay:.54s">
+    <h2>Protocole HITL · approbation humaine</h2>
+    <div class="flow">
+      <div class="stp"><b>Alerte</b>simulée / UNSW</div>
+      <div class="arrow"></div>
+      <div class="stp"><b>Agent</b>décision + justification</div>
+      <div class="arrow"></div>
+      <div class="stp hot"><b>Approve</b>humain dans l'interface</div>
+      <div class="arrow"></div>
+      <div class="stp hot"><b>Cas</b>TheHive local (web01 · T1110)</div>
+    </div>
+  </section>
+
+  <section class="card s12" style="animation-delay:.6s">
+    <h2>Journal d'exécution <span style="text-transform:none;letter-spacing:0">results/respond_execute_approved.log</span></h2>
+    <div class="log" id="log"></div>
+  </section>
+</main>
+
+<script>
+setTimeout(()=>document.querySelectorAll('[data-w]').forEach(f=>{f.style.width=f.dataset.w+'%'}),500);
+const lines=[
+ ['g','[respond] executed 1 approved action(s); no blocking performed'],
+ ['c','Cas local créé : results/thehive_cases.jsonl · web01 - T1110'],
+ ['y','Source : results/respond_execute_approved.log (sortie reproductible)']
+];
+const logEl=document.getElementById('log');
+lines.forEach(([c,t],i)=>{const d=document.createElement('div');d.className=c;d.style.animationDelay=(0.7+i*0.5)+'s';d.textContent=t;logEl.appendChild(d)});
+</script>
+</body>
+</html>

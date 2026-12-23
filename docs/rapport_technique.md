@@ -168,7 +168,7 @@ légitimes très actives. `reflex` : 50 attaques ignorées × 10 = 500 points (9
 
 **Compromis coût / latence / qualité.** `reflex` gagne l'utilité brute sur cette séquence ;
 `llm` améliore la détection des attaques (+40 attaques non ignorées) pour +54,4 de coût et
-209 s de latence ; `model` doit être recalibré. Le LLM ne peut pas traiter chaque flux à
+218 s de latence ; `model` doit être recalibré. Le LLM ne peut pas traiter chaque flux à
 haut débit : fenêtrage et cache sont indispensables.
 
 **HYPOTHÈSES.** La matrice de coût reflète un SOC réel ; les labels UNSW-NB15 sont une

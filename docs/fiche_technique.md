@@ -23,7 +23,7 @@ Un SOC reçoit plus d'alertes qu'une équipe L1 ne peut en traiter manuellement.
 | Composant | Version / référence | Rôle |
 |---|---|---|
 | Wazuh | 4.14.9 (manager, indexer, dashboard) | collecte et règles d'alerte (compose validé) |
-| Ollama | `qwen2.5:7b` (local, 127.0.0.1:11434) | verdict JSON local |
+| Ollama | `qwen2.5:7b` triage, `qwen2.5:3b` évaluation UNSW (local, 127.0.0.1:11434) | verdict JSON local ; décision d'agent LLM |
 | Python | 3.12.10 — Flask 3.1.3, requests 2.31.0, pandas 3.1.2, Streamlit 1.68.0 | pipeline et UI |
 | n8n / TheHive / Cortex | images définies dans Compose | orchestration et gestion de cas |
 | Matériel | HP EliteBook R7 5850U, 16 Go RAM, CPU uniquement | exécution locale |
@@ -52,14 +52,15 @@ Modules : `ingest.py` (webhook et déduplication), `enrich.py` (IOC IP/hash/doma
 - **Gravités :** {2: 2, 3: 1, 4: 3, 5: 1} ; **confiance** min 65 / médiane 85 / max 95.
 - **MITRE :** T1110 (Credential Access), T1016 (Reconnaissance), T1021.004 (Lateral Movement), T1003 (Lateral Movement) ; 2 identifiants diffèrent de l'attendu, ce qui montre que la technique doit être vérifiée par un analyste.
 - **Modèle :** `qwen2.5:7b` local ; `deepseek-r1:8b` mesuré à **329 s** pour un JSON trivial sur CPU.
+- **Évaluation UNSW-NB15 (projet IA) :** rejeu chronologique, 3 agents (réflexe / modèle / LLM `qwen2.5:3b`), utilités tranche 0 −543,8 / −5 563,6 / −598,2 ; LLM 40 appels, 0 invalide, latence moyenne 5 451,0 ms (détail : `docs/agent_design.md`, rapport).
 - **Actions :** 4 candidats produits, **0 exécuté** (règle HITL respectée).
 - **Wazuh :** 3 images 4.14.9 tirées (7,51 Go), Compose validé, mais certificat TLS intégré `demo.indexer` et saturation du VHDX Docker → **aucune alerte Wazuh réelle capturée**.
-- Rapport détaillé : `docs/rapport_technique.pdf` (5 pages).
+- Rapport détaillé : `docs/rapport_technique.pdf` (4 pages).
 
 ## 9. Reproductibilité et limites
 **Reproductibilité :** versions épinglées dans `src/requirements.txt`, ports dans `docker-compose.yml` et `docker/wazuh-compose.yml`, modèle et prompt versionnés dans `triage.py` ; sorties régénérables par `python src/ingest.py &`, `python src/simulate_alerts.py`, `python src/triage.py`, `python src/respond.py`.
 
-**Limites :** les verdicts attendus constituent la vérité-terrain de l'analyste, non vérifiée par une source externe ; alertes simulées qui ne valident ni le parallélisme ni la charge d'un SOC réel ; chaîne Wazuh → webhook → LLM non démontrée en conditions réelles ; sans clés API, la réputation reste `unknown` ; le chemin `--execute-approved` n'a pas été exercé sur un cas approuvé.
+**Limites :** les verdicts attendus constituent la vérité-terrain de l'analyste, non vérifiée par une source externe ; alertes simulées qui ne valident ni le parallélisme ni la charge d'un SOC réel ; chaîne Wazuh → webhook → LLM non démontrée en conditions réelles ; sans clés API, la réputation reste `unknown` ; le chemin `--execute-approved` a été exercé sur un cas approuvé journalisé (`results/respond_execute_approved.log`) : `executed 1 approved action(s); no blocking performed`.
 
 ## 10. Éthique
 - Données : alertes simulées réalistes (pas de logs de production).
@@ -70,4 +71,4 @@ Modules : `ingest.py` (webhook et déduplication), `enrich.py` (IOC IP/hash/doma
 ## 11. Contacts et liens
 - Repo : https://github.com/LaidiMohammed/m1-soc-agent-ai (PRIVATE)
 - Dashboard : http://127.0.0.1:8503
-- Rapport : `docs/rapport_technique.pdf` (5 pages) · Fiche : `docs/fiche_technique.pdf`
+- Rapport : `docs/rapport_technique.pdf` (4 pages) · Fiche : `docs/fiche_technique.pdf`

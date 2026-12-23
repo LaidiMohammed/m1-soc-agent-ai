@@ -26,7 +26,7 @@ Get-Content results\agents\summary.json
 
 ## 4. LLM et HITL (1 min)
 **À faire** : ouvrir `results\agents\decisions_llm.csv` (colonnes llm_latency_ms, llm_cached) et `results\respond_execute_approved.log`.
-**Attendu** : 40 appels, 0 réponse invalide, latence moyenne 5 230,7 ms ; `executed 1 approved action(s); no blocking performed`.
+**Attendu** : 40 appels, 0 réponse invalide, latence moyenne 5 451,0 ms (totale 218,0 s) ; `executed 1 approved action(s); no blocking performed`.
 **Plan B** : `Select-String -Path results\agents\summary.json -Pattern "latency|invalid|model"`.
 
 ## 5. Dashboard et rapport (1 min)

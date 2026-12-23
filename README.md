@@ -30,7 +30,7 @@ python src/ingest.py &               # http://127.0.0.1:8000/webhook/wazuh
 python src/enrich.py
 python src/triage.py
 python src/respond.py                # writes candidates only, no action executed
-streamlit run ui/app.py              # http://localhost:8501
+streamlit run ui/app.py              # http://127.0.0.1:8503
 ```
 
 After an operator clicks **Approve** in the UI:
@@ -56,7 +56,7 @@ is written as `"unknown"` — never guessed.
 ```bash
 pip install -r src/requirements.txt
 streamlit run ui/app.py
-# http://localhost:8501 (dark theme)
+# http://127.0.0.1:8503 (dark theme)
 ```
 
 Features: verdict and severity bar charts, MITRE techniques table, metric cards
@@ -88,6 +88,7 @@ src/enrich.py      IOC extraction + optional reputation APIs
 src/triage.py      Ollama JSON verdict (retry once, parse_error fallback)
 src/respond.py     candidate actions / approved-only case creation
 ui/app.py          Streamlit dashboard with Approve / Reject
+ui/animated_dashboard.html  static animated dashboard (UNSW agents, HITL, data from results/)
 docker-compose.yml Wazuh 4.14.9, n8n, TheHive 5, Cortex, optional Ollama
 ```
 
@@ -115,7 +116,7 @@ python -m unittest discover -s tests -v   # 15 unit tests
   academic-research licence); columns follow the official `NUSW-NB15_features.csv`.
 - Model: `qwen2.5:3b` served by local Ollama (http://127.0.0.1:11434), temperature 0,
   prompt versioned in `src/agents.py`.
-- LLM metrics (2 000 flows): 40 calls, 194 cache hits, 0 invalid, mean latency 5 230.7 ms.
+- LLM metrics (2 000 flows): 40 calls, 194 cache hits, 0 invalid, mean latency 5 451.0 ms (total 218.0 s).
 - HITL tested end-to-end: `results/respond_execute_approved.log`
   (`executed 1 approved action(s); no blocking performed`).
 - Report re-exported 23/12/2026 (4 pages).

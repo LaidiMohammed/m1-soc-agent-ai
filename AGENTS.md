@@ -8,7 +8,7 @@ creation (TheHive). No automated blocking action.
 ## Tech stack
 - Python 3.10+, Flask (webhook), requests
 - Docker Compose: Wazuh 4.14.9, n8n, TheHive 5, Cortex, Ollama
-- Ollama model: deepseek-r1:8b (local, 127.0.0.1:11434)
+- Ollama models (local, 127.0.0.1:11434): deepseek-r1:8b (original triage design), qwen2.5:7b (7-alert triage evaluation, `src/triage.py`), qwen2.5:3b (UNSW-NB15 agent evaluation, `results/agents/summary.json`)
 - Streamlit dashboard with Approve / Reject buttons
 
 ## Strict rules (NON-NEGOTIABLE)

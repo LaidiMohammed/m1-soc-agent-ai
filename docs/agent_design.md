@@ -79,8 +79,8 @@ sur les tranches 2 000 et 4 000 ; en moyenne LLM (−757,33) > réflexe (−828,
 
 ## 8. Compromis coût / latence / qualité
 Sur cette séquence, `reflex` gagne en utilité brute, `llm` améliore la détection des
-attaques (10 ignorées vs 50) pour +54,4 de coût et 209 s de latence, `model` doit être
-re-calibré. Le LLM ne peut pas traiter chaque flux à haut débit (5,2 s/appel) : le
+attaques (10 ignorées vs 50) pour +54,4 de coût et 218 s de latence, `model` doit être
+re-calibré. Le LLM ne peut pas traiter chaque flux à haut débit (≈5,5 s/appel en moyenne sur la tranche 0) : le
 fenêtrage et le cache sont indispensables.
 
 ## 9. Limites
