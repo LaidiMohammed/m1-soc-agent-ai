@@ -17,9 +17,47 @@ RED, ORANGE, YELLOW, GREEN = "#d32f2f", "#f57c00", "#fbc02d", "#388e3c"
 
 st.set_page_config(page_title="SOC Agent AI", layout="wide")
 st.title(f"M1 Sécurité — SOC Agent AI — {date.today().isoformat()}")
-st.caption("Local LLM triage (Ollama deepseek-r1:8b), human approval required before any action. No automated blocking.")
+st.caption("Local LLM triage via Ollama + UNSW-NB15 agent replay. Human approval required before any action. No automated blocking.")
 if st.button("Refresh"):
     st.rerun()
+
+# --- UNSW-NB15 agent replay (AI project) -------------------------------------
+AGENTS_SUMMARY = RESULTS / "agents" / "summary.json"
+SLICES = RESULTS / "agents_slices" / "slices_summary.json"
+
+st.header("Agents UNSW-NB15 (réflexe / modèle / LLM)")
+if AGENTS_SUMMARY.exists():
+    summary = json.loads(AGENTS_SUMMARY.read_text(encoding="utf-8"))
+    agents = pd.DataFrame([{
+        "agent": s["agent"],
+        "utilité": s["utility"],
+        "coût moyen": s["mean_cost"],
+        "attaques ignorées": s["attacks_ignored"],
+        "normaux bloqués": s["normals_blocked"],
+        "latence moy. (ms)": round(s["llm"]["latency_ms_mean"], 1) if s.get("llm") else None,
+        "appels LLM": s["llm"]["calls"] if s.get("llm") else None,
+        "réponses invalides": s["llm"]["invalid"] if s.get("llm") else None,
+    } for s in summary["summaries"]])
+    st.caption(f"input_sha256={str(summary.get('input_sha256', ''))[:16]}… · "
+               f"tranche offset={summary.get('offset')} limit={summary.get('limit')}")
+    st.dataframe(agents, use_container_width=True, hide_index=True)
+    st.bar_chart(agents.set_index("agent")["utilité"], color="#22D3EE")
+    if SLICES.exists():
+        slices = json.loads(SLICES.read_text(encoding="utf-8"))
+        st.caption("Trois tranches : moyenne et étendue (petit échantillon, sans intervalle de confiance).")
+        st.dataframe(pd.DataFrame([{
+            "agent": name,
+            "moyenne": v["mean"],
+            "min": v["min"],
+            "max": v["max"],
+            "étendue": v["range"],
+        } for name, v in slices["agents"].items()]), use_container_width=True, hide_index=True)
+    else:
+        st.caption("slices_summary.json absent.")
+else:
+    st.info("results/agents/summary.json absent : lancer src/evaluate.py.")
+st.divider()
+# -----------------------------------------------------------------------------
 
 if not TRIAGED.exists():
     st.error(f"No triaged alerts yet: {TRIAGED}")
@@ -96,7 +134,7 @@ for idx, row in display.iterrows():
     if row["verdict"] != "true_positive" or pd.isna(row["severity"]) or int(row["severity"]) < 4:
         continue
     block_id = df.loc[idx, "block_id"]
-    key = block_id.replace("|", "_")
+    key = (str(block_id) + "_" + str(idx)).replace("|", "_")
     col1, col2 = st.columns(2)
     if col1.button("Approve", key="a_" + key):
         with APPROVALS.open("a", encoding="utf-8") as handle:
