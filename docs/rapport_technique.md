@@ -73,6 +73,29 @@ Aucune clé API n'est nécessaire : le LLM est servi par l'API HTTP locale d'Oll
 | isolate_host | 2,0 | 6,0 | efficace, mais coupe tout un hôte normal |
 | escalate | 3,0 | 2,0 | analyste humain, coût en temps |
 
+<svg viewBox="0 0 760 262" width="100%" height="auto" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Architecture des agents SOC">
+<defs><marker id="as" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#00695c"/></marker></defs>
+<g text-anchor="middle">
+<rect x="10" y="84" width="150" height="62" rx="10" fill="#e0f2f1" stroke="#00695c"/><text x="85" y="106" font-size="13" font-weight="bold" fill="#004d40">Environnement</text><text x="85" y="124" font-size="11" fill="#37474f">UNSW-NB15 rejoué</text><text x="85" y="139" font-size="11" fill="#37474f">percepts = flux</text>
+<rect x="200" y="12" width="210" height="48" rx="10" fill="#e0f2f1" stroke="#00695c"/><text x="305" y="33" font-size="13" font-weight="bold" fill="#004d40">ReflexAgent</text><text x="305" y="51" font-size="11" fill="#37474f">règles · sans mémoire</text>
+<rect x="200" y="84" width="210" height="48" rx="10" fill="#00695c" stroke="#00695c"/><text x="305" y="105" font-size="13" font-weight="bold" fill="#ffffff">ModelBasedAgent</text><text x="305" y="123" font-size="11" fill="#b2dfdb">état par source · seuils</text>
+<rect x="200" y="156" width="210" height="48" rx="10" fill="#e0f2f1" stroke="#00695c"/><text x="305" y="177" font-size="13" font-weight="bold" fill="#004d40">LLMAgent</text><text x="305" y="195" font-size="11" fill="#37474f">Ollama qwen2.5:3b · cache + budget</text>
+<rect x="450" y="84" width="150" height="62" rx="10" fill="#00695c" stroke="#00695c"/><text x="525" y="106" font-size="13" font-weight="bold" fill="#ffffff">Actions</text><text x="525" y="124" font-size="11" fill="#b2dfdb">ignore · monitor · block</text><text x="525" y="139" font-size="11" fill="#b2dfdb">isolate · escalate</text>
+<rect x="635" y="84" width="115" height="62" rx="10" fill="#e0f2f1" stroke="#00695c"/><text x="692" y="106" font-size="13" font-weight="bold" fill="#004d40">Score coût</text><text x="692" y="124" font-size="11" fill="#37474f">utilité = −Σ coût</text><text x="692" y="139" font-size="11" fill="#37474f">labels : éval. only</text>
+<rect x="10" y="228" width="740" height="26" rx="8" fill="#fff3e0" stroke="#ef6c00"/><text x="380" y="246" font-size="12" font-weight="bold" fill="#e65100">Validation humaine (HITL) — aucune action automatique</text>
+</g>
+<g stroke="#00695c" stroke-width="1.5" fill="none">
+<path d="M160 115 H180 V36 H198" marker-end="url(#as)"/><path d="M160 115 H198" marker-end="url(#as)"/><path d="M160 115 H180 V180 H198" marker-end="url(#as)"/>
+<path d="M410 36 H430 V100 H448" marker-end="url(#as)"/><path d="M410 108 H448" marker-end="url(#as)"/><path d="M410 180 H430 V130 H448" marker-end="url(#as)"/>
+<path d="M600 115 H633" marker-end="url(#as)"/>
+<path d="M525 146 V226" marker-end="url(#as)"/>
+</g>
+<path d="M255 156 V134" stroke="#00695c" stroke-width="1.3" stroke-dasharray="4 3" fill="none" marker-end="url(#as)"/>
+<text x="263" y="150" font-size="10" fill="#00695c">summary() : résumé d'état</text>
+</svg>
+
+*Figure 1 — Architecture des trois agents : mêmes percepts, trois mécanismes de décision, mêmes actions journalisées ; les labels ne servent qu'au score. L'agent LLM réutilise le modèle d'état pour résumer le contexte (lien pointillé).*
+
 **Trois agents sur la même séquence.**
 1. `reflex` : règles condition → action, sans mémoire.
 2. `model` : état par `srcip` (compteur, ports distincts, fenêtre de 20 flux suspects).
@@ -98,6 +121,38 @@ python src/respond.py --execute-approved
 ```
 Tous les agents voient exactement la même séquence de 2 000 flux (56 attaques, 1 944
 normaux). Le LLM utilisé est `qwen2.5:3b` (température 0).
+
+**Connexion IA/LLM, environnement et outils.** L'agent LLM (`src/agents.py`, classe
+`LLMAgent`) parle à un serveur **Ollama local** via le client minimal `src/llm_client.py` :
+`POST http://127.0.0.1:11434/api/chat` (base surchargeable par la variable d'environnement
+`OLLAMA_BASE_URL`, défaut boucle locale), corps `{model, messages:[system,user],
+stream:false, format:"json", options:{temperature:0, num_predict:120}}`, délai 180 s,
+latence mesurée à chaque appel, toute erreur → repli `monitor` compté. Aucune clé API,
+aucun envoi cloud : inférence 100 % locale sur CPU.
+
+| Modèle (`ollama list`) | Taille | Rôle dans le projet | Mesure associée |
+|---|---|---|---|
+| `qwen2.5:3b` | 1,9 Go | évaluation UNSW des agents | 40 appels par tranche, 0 invalide ; latence moyenne tranche 0 (run de référence du 22/12) : 5 451,0 ms |
+| `qwen2.5:7b` | 4,7 Go | triage des 7 alertes simulées (`src/triage.py`) | verdicts 7/7 conformes aux attendus |
+| `deepseek-r1:8b` | 5,2 Go | testé en raisonnement, écarté pour l'évaluation | **329 s** pour un JSON trivial sur CPU (mesuré) |
+
+La **CLI Ollama** (`ollama serve` pour démarrer le serveur local, `ollama list`/`pull`
+pour gérer les modèles, Figure 2) et **l'API HTTP** ci-dessus sont deux usages du même
+serveur local : la CLI administre, l'API sert le runtime. **Environnement de
+développement** (à ne pas confondre avec le runtime) : le code et les tests ont été
+écrits avec un assistant de code local (OpenCode) piloté par l'étudiant ; le projet livré
+est autonome (Python + API Ollama locale) et ne dépend pas de cet outil à l'exécution.
+Un serveur **MCP lecture seule** du workspace (dossier `mcp-workspace-server/` sur la
+machine de développement, configurations Claude Desktop / `.mcp.json`) a servi à la
+relecture externe des fichiers pendant le développement ; il n'est pas utilisé par le
+runtime SOC. Le code est versionné sur **GitHub en dépôt privé**
+(`LaidiMohammed/m1-soc-agent-ai`), sans aucun effet sur l'exécution locale.
+
+<p><img src="assets/ollama_list.png" width="100%" alt="Capture du terminal ollama list"></p>
+
+*Figure 2 — Capture du terminal `ollama list` (24/12/2026) : les trois modèles locaux
+présents ; seul `qwen2.5:3b` sert à l'évaluation UNSW, `qwen2.5:7b` au triage, et
+`deepseek-r1:8b` a été écarté après mesure de lenteur.*
 
 ### 6. Résultats
 

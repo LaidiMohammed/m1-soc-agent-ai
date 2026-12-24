@@ -55,7 +55,7 @@ Modules : `ingest.py` (webhook et déduplication), `enrich.py` (IOC IP/hash/doma
 - **Évaluation UNSW-NB15 (projet IA) :** rejeu chronologique, 3 agents (réflexe / modèle / LLM `qwen2.5:3b`), utilités tranche 0 −543,8 / −5 563,6 / −598,2 ; LLM 40 appels, 0 invalide, latence moyenne 5 451,0 ms (détail : `docs/agent_design.md`, rapport).
 - **Actions :** 4 candidats produits, **0 exécuté** (règle HITL respectée).
 - **Wazuh :** 3 images 4.14.9 tirées (7,51 Go), Compose validé, mais certificat TLS intégré `demo.indexer` et saturation du VHDX Docker → **aucune alerte Wazuh réelle capturée**.
-- Rapport détaillé : `docs/rapport_technique.pdf` (4 pages).
+- Rapport détaillé : `docs/rapport_technique.pdf` (5 pages).
 
 ## 9. Reproductibilité et limites
 **Reproductibilité :** versions épinglées dans `src/requirements.txt`, ports dans `docker-compose.yml` et `docker/wazuh-compose.yml`, modèle et prompt versionnés dans `triage.py` ; sorties régénérables par `python src/ingest.py &`, `python src/simulate_alerts.py`, `python src/triage.py`, `python src/respond.py`.
@@ -71,4 +71,4 @@ Modules : `ingest.py` (webhook et déduplication), `enrich.py` (IOC IP/hash/doma
 ## 11. Contacts et liens
 - Repo : https://github.com/LaidiMohammed/m1-soc-agent-ai (PRIVATE)
 - Dashboard : http://127.0.0.1:8503
-- Rapport : `docs/rapport_technique.pdf` (4 pages) · Fiche : `docs/fiche_technique.pdf`
+- Rapport : `docs/rapport_technique.pdf` (5 pages) · Fiche : `docs/fiche_technique.pdf`

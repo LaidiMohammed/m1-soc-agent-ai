@@ -120,4 +120,4 @@ python -m unittest discover -s tests -v   # 15 unit tests
 - LLM metrics (2 000 flows): 40 calls, 194 cache hits, 0 invalid, mean latency 5 451.0 ms (total 218.0 s).
 - HITL tested end-to-end: `results/respond_execute_approved.log`
   (`executed 1 approved action(s); no blocking performed`).
-- Report re-exported 23/12/2026 (4 pages).
+- Report re-exported 24/12/2026 (5 pages).
