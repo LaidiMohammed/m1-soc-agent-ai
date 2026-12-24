@@ -2,8 +2,8 @@
 
 ## 1. Identité du projet
 - **Titre :** Tri automatisé d'alertes Wazuh par LLM local avec validation humaine (HITL)
-- **Matière :** M1 Cybersécurité — Piratage Éthique / SOC
-- **Équipe :** Laidi Mohammed (monôme) · **Encadrant :** non renseigné
+- **Matière :** Intelligence artificielle pour la cybersécurité (Projet 2 — Agent SOC)
+- **Équipe :** Laidi Mohammed (monôme) · **Promotion :** Master 1 Sécurité Informatique, Université Oran 1
 - **Date :** 22/12/2026
 - **Dépôt :** `m1-soc-agent-ai` (privé) · **Dashboard :** `http://127.0.0.1:8503`
 
