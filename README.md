@@ -89,6 +89,7 @@ src/triage.py      Ollama JSON verdict (retry once, parse_error fallback)
 src/respond.py     candidate actions / approved-only case creation
 ui/app.py          Streamlit dashboard with Approve / Reject
 ui/animated_dashboard.html  static animated dashboard (UNSW agents, HITL, data from results/)
+ui/command_center.html  static command-center dashboard (Wazuh triage story, bundled single file)
 docker-compose.yml Wazuh 4.14.9, n8n, TheHive 5, Cortex, optional Ollama
 ```
 
