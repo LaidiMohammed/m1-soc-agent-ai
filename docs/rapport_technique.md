@@ -1,9 +1,5 @@
-<p><img src="assets/logo-univ-oran1.jpg" width="130" alt="Université Oran 1"></p>
-
 # Rapport Technique — SOC Agent AI
 ## Agent SOC de réponse aux alertes : agents réflexe, à modèle et LLM comparés sur UNSW-NB15
-
-**Équipe :** Laidi Mohammed (monôme) — **Module :** Intelligence artificielle pour la cybersécurité — **Promotion :** Master 1 Sécurité Informatique, Université Oran 1 — Date : 23/12/2026
 
 ---
 

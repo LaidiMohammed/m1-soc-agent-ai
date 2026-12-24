@@ -122,4 +122,4 @@ python -m unittest discover -s tests -v   # 15 unit tests
 - Model recalibration (raised thresholds, `src/evaluate_recalibration.py`): mean utility −5487.32 → −5025.08 over 10 slices (`results/model_recalibration.json`).
 - HITL tested end-to-end: `results/respond_execute_approved.log`
   (`executed 1 approved action(s); no blocking performed`).
-- Report re-exported 24/12/2026 (5 pages).
+- Report re-exported 24/12/2026 (6 pages incl. cover).

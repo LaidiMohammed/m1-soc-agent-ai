@@ -30,6 +30,6 @@ Get-Content results\agents\summary.json
 **Plan B** : `Select-String -Path results\agents\summary.json -Pattern "latency|invalid|model"`.
 
 ## 5. Dashboard et rapport (1 min)
-**À faire** : ouvrir http://127.0.0.1:8503 puis `docs\rapport_technique.pdf` (5 pages).
+**À faire** : ouvrir http://127.0.0.1:8503 puis `docs\rapport_technique.pdf` (6 pages, dont la page de garde).
 **Attendu** : interface HITL (Approve/Reject), rapport complet avec comparaison des 3 agents et section Éthique.
 **Plan B** : `docs\rapport_technique.md` et `git log --oneline -3`.
