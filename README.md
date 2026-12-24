@@ -118,6 +118,8 @@ python -m unittest discover -s tests -v   # 15 unit tests
 - Model: `qwen2.5:3b` served by local Ollama (http://127.0.0.1:11434), temperature 0,
   prompt versioned in `src/agents.py`.
 - LLM metrics (2 000 flows): 40 calls, 194 cache hits, 0 invalid, mean latency 5 451.0 ms (total 218.0 s).
+- 10 slices (offsets 0–18000, full 20 000-flow export): mean utilities reflex −1337.74 / model −5487.32 / llm −1038.02, bootstrap 95% CIs in `results/agents_slices/slices_summary.json` (`src/aggregate_slices.py`).
+- Model recalibration (raised thresholds, `src/evaluate_recalibration.py`): mean utility −5487.32 → −5025.08 over 10 slices (`results/model_recalibration.json`).
 - HITL tested end-to-end: `results/respond_execute_approved.log`
   (`executed 1 approved action(s); no blocking performed`).
 - Report re-exported 24/12/2026 (5 pages).

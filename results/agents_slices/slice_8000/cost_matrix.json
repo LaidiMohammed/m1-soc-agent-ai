@@ -1,0 +1,22 @@
+{
+  "ignore": {
+    "attack": 10.0,
+    "normal": 0.0
+  },
+  "monitor": {
+    "attack": 4.0,
+    "normal": 0.2
+  },
+  "block_src": {
+    "attack": 1.0,
+    "normal": 3.0
+  },
+  "isolate_host": {
+    "attack": 2.0,
+    "normal": 6.0
+  },
+  "escalate": {
+    "attack": 3.0,
+    "normal": 2.0
+  }
+}

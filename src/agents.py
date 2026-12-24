@@ -70,7 +70,14 @@ class ModelBasedAgent:
 
     name = "model"
 
-    def __init__(self) -> None:
+    def __init__(self, block_recent: int = 8, block_ports: int = 5,
+                 escalate_ports: int = 12, monitor_recent: int = 4) -> None:
+        # Thresholds are parameters so a recalibrated variant can be evaluated
+        # (see src/evaluate_recalibration.py) without changing the default agent.
+        self.block_recent = block_recent
+        self.block_ports = block_ports
+        self.escalate_ports = escalate_ports
+        self.monitor_recent = monitor_recent
         self.state = defaultdict(
             lambda: {"count": 0, "dstports": set(), "recent": deque(maxlen=20), "susp": 0}
         )
@@ -85,11 +92,11 @@ class ModelBasedAgent:
         st["susp"] += 1 if suspicious else 0
         recent_susp = sum(st["recent"])
 
-        if recent_susp >= 8 and len(st["dstports"]) >= 5:
+        if recent_susp >= self.block_recent and len(st["dstports"]) >= self.block_ports:
             return "block_src", f"source {src} produced {recent_susp}/20 suspicious flows on {len(st['dstports'])} ports"
-        if len(st["dstports"]) >= 12:
+        if len(st["dstports"]) >= self.escalate_ports:
             return "escalate", f"source {src} contacted {len(st['dstports'])} distinct destination ports"
-        if suspicious and recent_susp >= 4:
+        if suspicious and recent_susp >= self.monitor_recent:
             return "monitor", f"recurring suspicious behaviour for source {src} ({recent_susp}/20)"
         if suspicious:
             return "monitor", "single suspicious flow"

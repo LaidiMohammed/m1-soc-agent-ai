@@ -1,0 +1,312 @@
+{
+  "params_before": {
+    "block_recent": 8,
+    "block_ports": 5,
+    "escalate_ports": 12,
+    "monitor_recent": 4
+  },
+  "params_after": {
+    "block_recent": 14,
+    "block_ports": 10,
+    "escalate_ports": 20,
+    "monitor_recent": 8
+  },
+  "slices": [
+    {
+      "offset": 0,
+      "before": {
+        "utility": -5563.6,
+        "normals_blocked": 1778,
+        "attacks_ignored": 7,
+        "attacks_blocked": 17,
+        "action_counts": {
+          "ignore": 100,
+          "monitor": 105,
+          "block_src": 1795,
+          "isolate_host": 0,
+          "escalate": 0
+        }
+      },
+      "after": {
+        "utility": -4636.0,
+        "normals_blocked": 1399,
+        "attacks_ignored": 10,
+        "attacks_blocked": 0,
+        "action_counts": {
+          "ignore": 230,
+          "monitor": 321,
+          "block_src": 1399,
+          "isolate_host": 0,
+          "escalate": 50
+        }
+      }
+    },
+    {
+      "offset": 2000,
+      "before": {
+        "utility": -5597.0,
+        "normals_blocked": 1778,
+        "attacks_ignored": 8,
+        "attacks_blocked": 57,
+        "action_counts": {
+          "ignore": 67,
+          "monitor": 98,
+          "block_src": 1835,
+          "isolate_host": 0,
+          "escalate": 0
+        }
+      },
+      "after": {
+        "utility": -4935.4,
+        "normals_blocked": 1173,
+        "attacks_ignored": 16,
+        "attacks_blocked": 11,
+        "action_counts": {
+          "ignore": 118,
+          "monitor": 223,
+          "block_src": 1184,
+          "isolate_host": 0,
+          "escalate": 475
+        }
+      }
+    },
+    {
+      "offset": 4000,
+      "before": {
+        "utility": -5482.0,
+        "normals_blocked": 1705,
+        "attacks_ignored": 15,
+        "attacks_blocked": 63,
+        "action_counts": {
+          "ignore": 70,
+          "monitor": 162,
+          "block_src": 1768,
+          "isolate_host": 0,
+          "escalate": 0
+        }
+      },
+      "after": {
+        "utility": -5008.2,
+        "normals_blocked": 1170,
+        "attacks_ignored": 23,
+        "attacks_blocked": 1,
+        "action_counts": {
+          "ignore": 105,
+          "monitor": 282,
+          "block_src": 1171,
+          "isolate_host": 0,
+          "escalate": 442
+        }
+      }
+    },
+    {
+      "offset": 6000,
+      "before": {
+        "utility": -5772.6,
+        "normals_blocked": 1651,
+        "attacks_ignored": 26,
+        "attacks_blocked": 77,
+        "action_counts": {
+          "ignore": 82,
+          "monitor": 190,
+          "block_src": 1728,
+          "isolate_host": 0,
+          "escalate": 0
+        }
+      },
+      "after": {
+        "utility": -5535.2,
+        "normals_blocked": 1274,
+        "attacks_ignored": 45,
+        "attacks_blocked": 2,
+        "action_counts": {
+          "ignore": 126,
+          "monitor": 329,
+          "block_src": 1276,
+          "isolate_host": 0,
+          "escalate": 269
+        }
+      }
+    },
+    {
+      "offset": 8000,
+      "before": {
+        "utility": -5383.0,
+        "normals_blocked": 1684,
+        "attacks_ignored": 4,
+        "attacks_blocked": 161,
+        "action_counts": {
+          "ignore": 56,
+          "monitor": 99,
+          "block_src": 1845,
+          "isolate_host": 0,
+          "escalate": 0
+        }
+      },
+      "after": {
+        "utility": -5110.0,
+        "normals_blocked": 1164,
+        "attacks_ignored": 13,
+        "attacks_blocked": 11,
+        "action_counts": {
+          "ignore": 108,
+          "monitor": 335,
+          "block_src": 1175,
+          "isolate_host": 0,
+          "escalate": 382
+        }
+      }
+    },
+    {
+      "offset": 10000,
+      "before": {
+        "utility": -5468.2,
+        "normals_blocked": 1668,
+        "attacks_ignored": 8,
+        "attacks_blocked": 108,
+        "action_counts": {
+          "ignore": 59,
+          "monitor": 165,
+          "block_src": 1776,
+          "isolate_host": 0,
+          "escalate": 0
+        }
+      },
+      "after": {
+        "utility": -4887.0,
+        "normals_blocked": 1156,
+        "attacks_ignored": 13,
+        "attacks_blocked": 25,
+        "action_counts": {
+          "ignore": 104,
+          "monitor": 392,
+          "block_src": 1181,
+          "isolate_host": 0,
+          "escalate": 323
+        }
+      }
+    },
+    {
+      "offset": 12000,
+      "before": {
+        "utility": -5408.2,
+        "normals_blocked": 1647,
+        "attacks_ignored": 7,
+        "attacks_blocked": 151,
+        "action_counts": {
+          "ignore": 54,
+          "monitor": 148,
+          "block_src": 1798,
+          "isolate_host": 0,
+          "escalate": 0
+        }
+      },
+      "after": {
+        "utility": -5145.0,
+        "normals_blocked": 1299,
+        "attacks_ignored": 12,
+        "attacks_blocked": 41,
+        "action_counts": {
+          "ignore": 94,
+          "monitor": 367,
+          "block_src": 1340,
+          "isolate_host": 0,
+          "escalate": 199
+        }
+      }
+    },
+    {
+      "offset": 14000,
+      "before": {
+        "utility": -5379.6,
+        "normals_blocked": 1648,
+        "attacks_ignored": 0,
+        "attacks_blocked": 127,
+        "action_counts": {
+          "ignore": 50,
+          "monitor": 175,
+          "block_src": 1775,
+          "isolate_host": 0,
+          "escalate": 0
+        }
+      },
+      "after": {
+        "utility": -5256.4,
+        "normals_blocked": 1343,
+        "attacks_ignored": 16,
+        "attacks_blocked": 4,
+        "action_counts": {
+          "ignore": 96,
+          "monitor": 406,
+          "block_src": 1347,
+          "isolate_host": 0,
+          "escalate": 151
+        }
+      }
+    },
+    {
+      "offset": 16000,
+      "before": {
+        "utility": -5414.4,
+        "normals_blocked": 1695,
+        "attacks_ignored": 3,
+        "attacks_blocked": 130,
+        "action_counts": {
+          "ignore": 50,
+          "monitor": 125,
+          "block_src": 1825,
+          "isolate_host": 0,
+          "escalate": 0
+        }
+      },
+      "after": {
+        "utility": -4806.6,
+        "normals_blocked": 1165,
+        "attacks_ignored": 5,
+        "attacks_blocked": 44,
+        "action_counts": {
+          "ignore": 90,
+          "monitor": 360,
+          "block_src": 1209,
+          "isolate_host": 0,
+          "escalate": 341
+        }
+      }
+    },
+    {
+      "offset": 18000,
+      "before": {
+        "utility": -5404.6,
+        "normals_blocked": 1710,
+        "attacks_ignored": 3,
+        "attacks_blocked": 108,
+        "action_counts": {
+          "ignore": 50,
+          "monitor": 132,
+          "block_src": 1818,
+          "isolate_host": 0,
+          "escalate": 0
+        }
+      },
+      "after": {
+        "utility": -4931.0,
+        "normals_blocked": 1262,
+        "attacks_ignored": 19,
+        "attacks_blocked": 29,
+        "action_counts": {
+          "ignore": 113,
+          "monitor": 342,
+          "block_src": 1291,
+          "isolate_host": 0,
+          "escalate": 254
+        }
+      }
+    }
+  ],
+  "mean_utility_before": -5487.32,
+  "mean_utility_after": -5025.08,
+  "mean_normals_blocked_before": 1696.4,
+  "mean_normals_blocked_after": 1240.5,
+  "mean_attacks_ignored_before": 8.1,
+  "mean_attacks_ignored_after": 17.2
+}

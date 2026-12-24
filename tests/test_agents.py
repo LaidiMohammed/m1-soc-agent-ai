@@ -78,6 +78,24 @@ class ModelBasedAgentTest(unittest.TestCase):
         action, _ = agent.decide(make_flow(srcip="10.0.0.99", dsport=80))
         self.assertNotEqual(action, "block_src")
 
+    def test_recalibrated_thresholds_do_not_block_at_old_trigger(self):
+        # Recalibrated variant: block needs >=14/20 suspicious on >=10 ports.
+        # 8 suspicious flows (old trigger) must not block here.
+        agent = ModelBasedAgent(block_recent=14, block_ports=10,
+                                  escalate_ports=20, monitor_recent=8)
+        action = "ignore"
+        for i in range(8):
+            action, _ = agent.decide(make_flow(dsport=22 + i, state="RST"))
+        self.assertNotEqual(action, "block_src")
+
+    def test_recalibrated_thresholds_block_at_higher_trigger(self):
+        agent = ModelBasedAgent(block_recent=14, block_ports=10,
+                                  escalate_ports=20, monitor_recent=8)
+        action = "ignore"
+        for i in range(20):
+            action, _ = agent.decide(make_flow(dsport=22 + i, state="RST"))
+        self.assertEqual(action, "block_src")
+
 
 class StubClient:
     """Offline stand-in for OllamaClient (no network in tests)."""

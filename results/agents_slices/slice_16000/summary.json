@@ -1,0 +1,165 @@
+{
+  "flows_replayed": 2000,
+  "csv": "data\\unsw\\unsw_nb15_slice_20k.csv",
+  "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a",
+  "offset": 16000,
+  "limit": 2000,
+  "summaries": [
+    {
+      "agent": "reflex",
+      "flows": 2000,
+      "attack_flows": 171,
+      "normal_flows": 1829,
+      "total_cost": 1345.4,
+      "utility": -1345.4,
+      "mean_cost": 0.6727,
+      "action_counts": {
+        "ignore": 1777,
+        "monitor": 223,
+        "block_src": 0,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 105,
+          "normal": 1672
+        },
+        "monitor": {
+          "attack": 66,
+          "normal": 157
+        },
+        "block_src": {
+          "attack": 0,
+          "normal": 0
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 105,
+      "normals_blocked": 0,
+      "normals_isolated": 0,
+      "attacks_blocked": 0,
+      "decision_log": "results\\agents_slices\\slice_16000\\decisions_reflex.csv",
+      "slice": {
+        "offset": 16000,
+        "limit": 2000
+      },
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "agent": "model",
+      "flows": 2000,
+      "attack_flows": 171,
+      "normal_flows": 1829,
+      "total_cost": 5414.4,
+      "utility": -5414.4,
+      "mean_cost": 2.7072,
+      "action_counts": {
+        "ignore": 50,
+        "monitor": 125,
+        "block_src": 1825,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 3,
+          "normal": 47
+        },
+        "monitor": {
+          "attack": 38,
+          "normal": 87
+        },
+        "block_src": {
+          "attack": 130,
+          "normal": 1695
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 3,
+      "normals_blocked": 1695,
+      "normals_isolated": 0,
+      "attacks_blocked": 130,
+      "decision_log": "results\\agents_slices\\slice_16000\\decisions_model.csv",
+      "slice": {
+        "offset": 16000,
+        "limit": 2000
+      },
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "agent": "llm",
+      "flows": 2000,
+      "attack_flows": 171,
+      "normal_flows": 1829,
+      "total_cost": 1002.6,
+      "utility": -1002.6,
+      "mean_cost": 0.5013,
+      "action_counts": {
+        "ignore": 481,
+        "monitor": 1517,
+        "block_src": 2,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 7,
+          "normal": 474
+        },
+        "monitor": {
+          "attack": 164,
+          "normal": 1353
+        },
+        "block_src": {
+          "attack": 0,
+          "normal": 2
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 7,
+      "normals_blocked": 2,
+      "normals_isolated": 0,
+      "attacks_blocked": 0,
+      "llm": {
+        "model": "qwen2.5:3b",
+        "calls": 40,
+        "cached": 312,
+        "invalid": 0,
+        "invalid_rate": 0.0,
+        "latency_ms_total": 206692.0,
+        "latency_ms_mean": 5167.3,
+        "latency_ms_max": 6135.7,
+        "max_calls": 40,
+        "cooldown_flows": 3
+      },
+      "decision_log": "results\\agents_slices\\slice_16000\\decisions_llm.csv",
+      "slice": {
+        "offset": 16000,
+        "limit": 2000
+      },
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    }
+  ]
+}

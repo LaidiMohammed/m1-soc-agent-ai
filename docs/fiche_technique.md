@@ -52,7 +52,7 @@ Modules : `ingest.py` (webhook et déduplication), `enrich.py` (IOC IP/hash/doma
 - **Gravités :** {2: 2, 3: 1, 4: 3, 5: 1} ; **confiance** min 65 / médiane 85 / max 95.
 - **MITRE :** T1110 (Credential Access), T1016 (Reconnaissance), T1021.004 (Lateral Movement), T1003 (Lateral Movement) ; 2 identifiants diffèrent de l'attendu, ce qui montre que la technique doit être vérifiée par un analyste.
 - **Modèle :** `qwen2.5:7b` local ; `deepseek-r1:8b` mesuré à **329 s** pour un JSON trivial sur CPU.
-- **Évaluation UNSW-NB15 (projet IA) :** rejeu chronologique, 3 agents (réflexe / modèle / LLM `qwen2.5:3b`), utilités tranche 0 −543,8 / −5 563,6 / −598,2 ; LLM 40 appels, 0 invalide, latence moyenne 5 451,0 ms (détail : `docs/agent_design.md`, rapport).
+- **Évaluation UNSW-NB15 (projet IA) :** rejeu chronologique, 3 agents (réflexe / modèle / LLM `qwen2.5:3b`), utilités tranche 0 −543,8 / −5 563,6 / −598,2 ; LLM 40 appels, 0 invalide, latence moyenne 5 451,0 ms ; sur 10 tranches, utilités moyennes −1337,74 / −5487,32 / −1038,02 (IC bootstrap au rapport §6.4 ; détail : `docs/agent_design.md`).
 - **Actions :** 4 candidats produits, **0 exécuté** (règle HITL respectée).
 - **Wazuh :** 3 images 4.14.9 tirées (7,51 Go), Compose validé, mais certificat TLS intégré `demo.indexer` et saturation du VHDX Docker → **aucune alerte Wazuh réelle capturée**.
 - Rapport détaillé : `docs/rapport_technique.pdf` (5 pages).

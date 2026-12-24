@@ -7,6 +7,36 @@
       "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
     },
     {
+      "summary": "results\\agents_slices\\slice_10000\\summary.json",
+      "offset": 10000,
+      "limit": 2000,
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "summary": "results\\agents_slices\\slice_12000\\summary.json",
+      "offset": 12000,
+      "limit": 2000,
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "summary": "results\\agents_slices\\slice_14000\\summary.json",
+      "offset": 14000,
+      "limit": 2000,
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "summary": "results\\agents_slices\\slice_16000\\summary.json",
+      "offset": 16000,
+      "limit": 2000,
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "summary": "results\\agents_slices\\slice_18000\\summary.json",
+      "offset": 18000,
+      "limit": 2000,
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
       "summary": "results\\agents_slices\\slice_2000\\summary.json",
       "offset": 2000,
       "limit": 2000,
@@ -17,42 +47,93 @@
       "offset": 4000,
       "limit": 2000,
       "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "summary": "results\\agents_slices\\slice_6000\\summary.json",
+      "offset": 6000,
+      "limit": 2000,
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "summary": "results\\agents_slices\\slice_8000\\summary.json",
+      "offset": 8000,
+      "limit": 2000,
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
     }
   ],
   "agents": {
     "reflex": {
       "utilities": [
         -543.8,
+        -1391.6,
+        -1331.8,
+        -1483.8,
+        -1345.4,
+        -1261.0,
         -922.6,
-        -1020.2
+        -1020.2,
+        -2152.4,
+        -1924.8
       ],
-      "mean": -828.87,
-      "min": -1020.2,
+      "mean": -1337.74,
+      "min": -2152.4,
       "max": -543.8,
-      "range": 476.4
+      "range": 1608.6,
+      "std_population": 440.69,
+      "std_sample": 464.52,
+      "ci95_mean": [
+        -1620.18,
+        -1067.44
+      ]
     },
     "model": {
       "utilities": [
         -5563.6,
+        -5468.2,
+        -5408.2,
+        -5379.6,
+        -5414.4,
+        -5404.6,
         -5597.0,
-        -5482.0
+        -5482.0,
+        -5772.6,
+        -5383.0
       ],
-      "mean": -5547.53,
-      "min": -5597.0,
-      "max": -5482.0,
-      "range": 115.0
+      "mean": -5487.32,
+      "min": -5772.6,
+      "max": -5379.6,
+      "range": 393.0,
+      "std_population": 118.55,
+      "std_sample": 124.96,
+      "ci95_mean": [
+        -5569.42,
+        -5422.28
+      ]
     },
     "llm": {
       "utilities": [
         -598.2,
+        -1096.2,
+        -1226.8,
+        -1190.6,
+        -1002.6,
+        -977.6,
         -769.0,
-        -904.8
+        -904.8,
+        -1480.6,
+        -1133.8
       ],
-      "mean": -757.33,
-      "min": -904.8,
+      "mean": -1038.02,
+      "min": -1480.6,
       "max": -598.2,
-      "range": 306.6
+      "range": 882.4,
+      "std_population": 235.76,
+      "std_sample": 248.51,
+      "ci95_mean": [
+        -1183.84,
+        -889.28
+      ]
     }
   },
-  "note": "Small sample: 3 slices of 2 000 flows from one 20 000-flow export; no confidence interval."
+  "note": "10 slices of 2 000 flows from one 20 000-flow export; bootstrap 95% CI on the mean utility across slices (seed 42, 10000 resamples). Slices of a single export are not independent samples of other traffic."
 }

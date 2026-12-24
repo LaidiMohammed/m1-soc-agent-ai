@@ -197,19 +197,18 @@ attaquant.
 > « Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity. »
 > (`qwen2.5:3b`, extrait de `results/agents/decisions_llm.csv`)
 
-#### 6.4 Trois tranches de 2 000 flux (petit échantillon)
-| Tranche (offset) | reflex | model | llm |
-|---|---:|---:|---:|
-| 0 | −543,8 | −5 563,6 | −598,2 |
-| 2 000 | −922,6 | −5 597,0 | −769,0 |
-| 4 000 | −1 020,2 | −5 482,0 | −904,8 |
-| **Moyenne** | **−828,87** | **−5 547,53** | **−757,33** |
-| **Étendue** | 476,4 | 115,0 | 306,6 |
+#### 6.4 Dix tranches de 2 000 flux (export complet de 20 000)
+| Agent | Utilité moyenne | IC 95 % (bootstrap) | Étendue |
+|---|---:|---|---:|
+| `reflex` | −1337,74 | [−1620,18 ; −1067,44] | 1608,6 |
+| `model` | −5487,32 | [−5569,42 ; −5422,28] | 393,0 |
+| `llm` | **−1038,02** | [−1183,84 ; −889,28] | 882,4 |
 
-Trois tranches d'un seul export, sans intervalle de confiance : échantillon réduit.
-Le classement varie selon la tranche : le réflexe gagne en tranche 0 (−543,8 vs −598,2
-pour le LLM), le LLM gagne sur les tranches 2 000 et 4 000 ; en moyenne
-LLM (−757,33) > réflexe (−828,87) > modèle (−5 547,53)
+Dix tranches d'un seul export de 20 000 flux (offsets 0 à 18 000), IC bootstrap à 95 %
+sur la moyenne (graine 42, 10 000 rééchantillonnages, `src/aggregate_slices.py`).
+Le LLM gagne sur 9 tranches sur 10 (le réflexe uniquement sur la tranche 0 :
+−543,8 contre −598,2) ; en moyenne LLM (−1038,02) > réflexe (−1337,74) > modèle
+(−5487,32), avec un recouvrement partiel des IC du LLM et du réflexe
 (`results/agents_slices/slices_summary.json`).
 
 ### 7. Discussion : faits, hypothèses, limites, erreurs possibles
@@ -225,13 +224,22 @@ légitimes très actives. `reflex` : 50 attaques ignorées × 10 = 500 points (9
 
 **Compromis coût / latence / qualité.** `reflex` gagne l'utilité brute sur cette séquence ;
 `llm` améliore la détection des attaques (+40 attaques non ignorées) pour +54,4 de coût et
-218 s de latence ; `model` doit être recalibré. Le LLM ne peut pas traiter chaque flux à
+218 s de latence ; `model` a été recalibré (voir ci-dessous). Le LLM ne peut pas traiter chaque flux à
 haut débit : fenêtrage et cache sont indispensables.
+
+**Recalibration de `model` (avant/après, 10 tranches).** Seuils relevés par rapport à
+l'agent d'origine (blocage : ≥14/20 flux suspects sur ≥10 ports au lieu de ≥8/20 sur
+≥5 ; escalade ≥20 ports ; monitor ≥8 suspects récents), état suivi inchangé. Sur les
+10 tranches de 2 000 flux : utilité moyenne **−5487,32 → −5025,08** (+462,24,
+amélioration sur les 10 tranches), normaux bloqués **1696,4 → 1240,5** par tranche en
+moyenne, attaques ignorées **8,1 → 17,2** par tranche (`results/model_recalibration.json`).
+Le modèle reste le moins performant des trois agents malgré ce gain.
 
 **HYPOTHÈSES.** La matrice de coût reflète un SOC réel ; les labels UNSW-NB15 sont une
 vérité-terrain raisonnable ; la séquence est représentative.
 
-**LIMITES.** Trois tranches de 2 000 flux (échantillon réduit), sans intervalle de confiance ;
+**LIMITES.** Dix tranches de 2 000 flux couvrant l'export complet de 20 000 flux, avec
+IC bootstrap en §6.4 (tranches d'un même export, non indépendantes d'autres trafics) ;
 coût matriciel choisi a priori ; verdicts LLM non contrôlés par un analyste ; `llm` limité à
 40 appels (reste en `monitor`). Côté Wazuh : la pile 4.14.9 a été téléchargée, le correctif
 SAN appliqué (`c00b38a`) et l'index de sécurité initialisé, mais les redémarrages du moteur
@@ -244,8 +252,8 @@ possiblement bruités ; le cache peut favoriser l'agent LLM sur cette séquence.
 
 ### 8. Recommandations
 
-Recalibrer `model` (seuils plus élevés, décroissance temporelle) ; répéter l'expérience sur
-plusieurs séquences avec intervalles de confiance ; intégrer le coût de latence dans la
+Ajouter une décroissance temporelle à `model` (les seuils relevés ont déjà été testés,
+§7 : +462 d'utilité moyenne sans changer le classement) ; intégrer le coût de latence dans la
 matrice ; faire valider les verdicts LLM par un analyste ; étendre le HITL à un cas TheHive
 réel si l'infrastructure est disponible.
 

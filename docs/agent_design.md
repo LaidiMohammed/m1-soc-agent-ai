@@ -54,19 +54,20 @@ Latence et coût mesurés à chaque appel.
 LLM (tranche 0-2 000) : 40 appels, 194 cache hits, 0 réponse invalide (taux 0 %),
 latence moyenne 5 451,0 ms, max 12 421,6 ms, totale 218,0 s.
 
-### Trois tranches de 2 000 flux (petit échantillon)
-| Tranche (offset) | reflex | model | llm | LLM appels / invalides / latence moy. |
-|---|---:|---:|---:|---|
-| 0 | −543,8 | −5 563,6 | −598,2 | 40 / 0 / 5 451,0 ms |
-| 2 000 | −922,6 | −5 597,0 | −769,0 | 40 / 0 / 4 855,6 ms |
-| 4 000 | −1 020,2 | −5 482,0 | −904,8 | 40 / 0 / 5 020,3 ms |
-| **Moyenne** | **−828,87** | **−5 547,53** | **−757,33** |  |
-| **Étendue** | 476,4 | 115,0 | 306,6 |  |
+### Dix tranches de 2 000 flux (export complet de 20 000)
 
-Petit échantillon : trois tranches d'un seul export de 20 000 flux, sans intervalle de
-confiance. Le classement varie selon la tranche : le réflexe gagne en tranche 0, le LLM
-sur les tranches 2 000 et 4 000 ; en moyenne LLM (−757,33) > réflexe (−828,87) > modèle
-(−5 547,53).
+| Agent | Utilité moyenne | Écart-type (échantillon) | IC 95 % (bootstrap) | Étendue |
+|---|---:|---:|---|---:|
+| `reflex` | −1337,74 | 464,52 | [−1620,18 ; −1067,44] | 1608,6 |
+| `model` | −5487,32 | 124,96 | [−5569,42 ; −5422,28] | 393,0 |
+| `llm` | **−1038,02** | 248,51 | [−1183,84 ; −889,28] | 882,4 |
+
+Dix tranches d'un seul export de 20 000 flux (offsets 0 à 18 000), IC bootstrap à 95 %
+sur la moyenne (graine 42, 10 000 rééchantillonnages, `src/aggregate_slices.py`).
+Le LLM gagne sur 9 tranches sur 10 (le réflexe uniquement sur la tranche 0) ; en
+moyenne LLM (−1038,02) > réflexe (−1337,74) > modèle (−5487,32), mais les IC du LLM
+et du réflexe se recouvrent partiellement. Tranches d'un même export : non indépendantes
+d'autres trafics (`results/agents_slices/slices_summary.json`).
 
 ## 7. Analyse des erreurs coûteuses
 - `model` : 1 778 faux blocages × 3 = 5 334 points, soit 96 % de son coût. Ses seuils
@@ -79,11 +80,20 @@ sur les tranches 2 000 et 4 000 ; en moyenne LLM (−757,33) > réflexe (−828,
 
 ## 8. Compromis coût / latence / qualité
 Sur cette séquence, `reflex` gagne en utilité brute, `llm` améliore la détection des
-attaques (10 ignorées vs 50) pour +54,4 de coût et 218 s de latence, `model` doit être
-re-calibré. Le LLM ne peut pas traiter chaque flux à haut débit (≈5,5 s/appel en moyenne sur la tranche 0) : le
+attaques (10 ignorées vs 50) pour +54,4 de coût et 218 s de latence. Le LLM ne peut pas traiter chaque flux à haut débit (≈5,5 s/appel en moyenne sur la tranche 0) : le
 fenêtrage et le cache sont indispensables.
 
+**Recalibration de `model` (avant/après, 10 tranches).** Seuils relevés
+(`src/evaluate_recalibration.py`) : blocage ≥14/20 suspects sur ≥10 ports (au lieu de
+8/20 sur ≥5), escalade ≥20 ports (au lieu de 12), monitor ≥8 suspects récents (au lieu
+de 4) — état suivi inchangé, donc contexte LLM inchangé. Résultat moyen sur les 10
+tranches de 2 000 flux : utilité **−5487,32 → −5025,08** (+462,24, amélioration sur
+10/10 tranches), normaux bloqués **1696,4 → 1240,5** par tranche, attaques ignorées
+**8,1 → 17,2** par tranche (`results/model_recalibration.json`). Le gain vient surtout
+de la baisse des faux blocages ; le modèle reste néanmoins le moins performant des trois agents.
+
 ## 9. Limites
-Une seule séquence par tranche : trois tranches de 2 000 flux (échantillon réduit), sans
-intervalle de confiance ; coût matriciel choisi a priori ; verdicts LLM non contrôlés par un
-analyste ; l'agent LLM est limité à 40 appels (le reste du temps il retombe sur `monitor`).
+Dix tranches de 2 000 flux couvrant l'export complet de 20 000 flux, avec intervalles de
+confiance bootstrap sur les utilités moyennes ; tranches d'un même export, non
+indépendantes d'autres trafics ; coût matriciel choisi a priori ; verdicts LLM non
+contrôlés par un analyste ; l'agent LLM est limité à 40 appels (le reste du temps il retombe sur `monitor`).
