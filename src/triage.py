@@ -1,4 +1,4 @@
-"""Triage accepted alerts with a local Ollama LLM (deepseek-r1:8b).
+"""Triage accepted alerts with a local Ollama LLM.
 
 Retries malformed JSON once, then writes an error row. Never crashes when
 Ollama is unreachable. No alert data leaves the machine.
@@ -17,10 +17,12 @@ RESULTS = ROOT / "results"
 INPUT = RESULTS / "alerts_received.jsonl"
 OUTPUT = RESULTS / "alerts_triaged.jsonl"
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
-# deepseek-r1:8b on CPU took 329 s for a trivial JSON prompt (measured), so the
-# 7-alert evaluation uses the local non-reasoning qwen2.5:7b; override with
-# --model deepseek-r1:8b on a faster host.
-MODEL = "qwen2.5:7b"
+# Current local inventory (30/12/2026, `ollama list`):
+# huihui_ai/qwen3.5-abliterated:9b, qwen-sec-7b:latest,
+# huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M, qwen2.5:3b.
+# Historical 7-alert evaluation used qwen2.5:7b (measured 7/7 expected);
+# pass --model qwen2.5:7b after `ollama pull qwen2.5:7b` to reproduce it.
+MODEL = "huihui_ai/qwen3.5-abliterated:9b"
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 HASH = re.compile(r"\b[a-fA-F0-9]{32}|[a-fA-F0-9]{40}|[a-fA-F0-9]{64}\b")
 DOMAIN = re.compile(r"\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b")

@@ -123,3 +123,13 @@ python -m unittest discover -s tests -v   # 15 unit tests
 - HITL tested end-to-end: `results/respond_execute_approved.log`
   (`executed 1 approved action(s); no blocking performed`).
 - Report re-exported 24/12/2026 (6 pages incl. cover).
+
+## Update 30/12/2026 - Local LLM inventory & known issues
+
+`ollama list` (30/12/2026): `huihui_ai/qwen3.5-abliterated:9b`, `qwen-sec-7b:latest`,
+`huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M`, `qwen2.5:3b`.
+`src/triage.py` now defaults to `huihui_ai/qwen3.5-abliterated:9b`; the historical
+7-alert evaluation used `qwen2.5:7b` (reproducible via `ollama pull qwen2.5:7b` then
+`python src/triage.py --model qwen2.5:7b`). Published metrics are NOT reassigned to the
+new default. Wazuh TLS / Docker VHDX limits and workarounds:
+`docs/known_issues.md` and `docs/rapport_technique.md` §11.

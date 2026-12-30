@@ -267,3 +267,21 @@ avec `src/prepare_unsw.py` ; `src/evaluate.py --limit 2000` régénère
 - LLM : Ollama local, aucun envoi cloud.
 - HITL : toute action passe par validation humaine ; aucune action de blocage exécutée.
 - Wazuh : config validée, non exploité sur système réel.
+
+### 11. Mise à jour 30/12/2026 — inventaire des modèles locaux
+
+**FAIT OBSERVÉ.** `ollama list` sur la machine de développement retourne désormais :
+`huihui_ai/qwen3.5-abliterated:9b` (6,6 Go), `qwen-sec-7b:latest` (4,7 Go),
+`huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M` (4,7 Go), `qwen2.5:3b` (1,9 Go).
+`qwen2.5:7b` et `deepseek-r1:8b` ne sont plus téléchargés localement. En cohérence,
+`src/triage.py` utilise par défaut `huihui_ai/qwen3.5-abliterated:9b` et conserve
+`--model` pour rejouer les mesures historiques (`ollama pull qwen2.5:7b` puis
+`python src/triage.py --model qwen2.5:7b`).
+
+**HYPOTHÈSE.** Le passage à un modèle local « abliterated » peut réduire les refus sur des
+alertes ambiguës, sans changer l'architecture ni la garantie HITL (aucune action automatique).
+
+**LIMITE.** Les résultats chiffrés des §5–7 (triage 7/7, utilités UNSW-NB15, latences) ont été
+mesurés avec `qwen2.5:3b`, `qwen2.5:7b` et `deepseek-r1:8b` aux dates indiquées ; ils ne sont
+**pas** attribués au nouveau modèle par défaut. Aucune nouvelle mesure n'est publiée sans
+exécution effective. Détails et contournements : `docs/known_issues.md`.
