@@ -1,0 +1,105 @@
+{
+  "flows_replayed": 2000,
+  "csv": "data/unsw/unsw_nb15_slice_20k.csv",
+  "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a",
+  "offset": 0,
+  "limit": 2000,
+  "summaries": [
+    {
+      "agent": "always_monitor",
+      "flows": 2000,
+      "attack_flows": 56,
+      "normal_flows": 1944,
+      "total_cost": 612.8,
+      "utility": -612.8,
+      "mean_cost": 0.3064,
+      "action_counts": {
+        "ignore": 0,
+        "monitor": 2000,
+        "block_src": 0,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 0,
+          "normal": 0
+        },
+        "monitor": {
+          "attack": 56,
+          "normal": 1944
+        },
+        "block_src": {
+          "attack": 0,
+          "normal": 0
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 0,
+      "normals_blocked": 0,
+      "normals_isolated": 0,
+      "attacks_blocked": 0,
+      "decision_log": "results\\baselines\\decisions_always_monitor.csv",
+      "slice": {
+        "offset": 0,
+        "limit": 2000
+      },
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    },
+    {
+      "agent": "always_ignore",
+      "flows": 2000,
+      "attack_flows": 56,
+      "normal_flows": 1944,
+      "total_cost": 560.0,
+      "utility": -560.0,
+      "mean_cost": 0.28,
+      "action_counts": {
+        "ignore": 2000,
+        "monitor": 0,
+        "block_src": 0,
+        "isolate_host": 0,
+        "escalate": 0
+      },
+      "confusion": {
+        "ignore": {
+          "attack": 56,
+          "normal": 1944
+        },
+        "monitor": {
+          "attack": 0,
+          "normal": 0
+        },
+        "block_src": {
+          "attack": 0,
+          "normal": 0
+        },
+        "isolate_host": {
+          "attack": 0,
+          "normal": 0
+        },
+        "escalate": {
+          "attack": 0,
+          "normal": 0
+        }
+      },
+      "attacks_ignored": 56,
+      "normals_blocked": 0,
+      "normals_isolated": 0,
+      "attacks_blocked": 0,
+      "decision_log": "results\\baselines\\decisions_always_ignore.csv",
+      "slice": {
+        "offset": 0,
+        "limit": 2000
+      },
+      "input_sha256": "0394a0d11dbfa022cf73e1abab27bc9b544deb8c1f1377c7276f13a35d45a97a"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 1. **Démarrer Ollama** et vérifier le modèle par défaut :
    ```bash
    ollama list
-   # huihui_ai/qwen3.5-abliterated:9b (défaut triage), qwen2.5:3b (agents UNSW)
+   # qwen2.5:3b (défaut standard = triage + agents UNSW) ; variantes abliterated via --model
    ```
 
 2. **Rejouer les alertes simulées** (webhook → enrich → triage) :

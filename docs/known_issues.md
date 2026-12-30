@@ -24,16 +24,21 @@ reproduire l'intégration sur une machine disposant d'au moins 30 Go libres :
 
 | Modèle | Taille | Rôle actuel |
 |---|---|---|
-| `huihui_ai/qwen3.5-abliterated:9b` | 6,6 Go | défaut `src/triage.py` |
-| `qwen-sec-7b:latest` | 4,7 Go | disponible pour triage |
-| `huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M` | 4,7 Go | disponible |
-| `qwen2.5:3b` | 1,9 Go | évaluation UNSW-NB15 (`src/agents.py`, `src/evaluate.py`) |
+| `qwen2.5:3b` | 1,9 Go | **défaut standard `src/triage.py`** + évaluation UNSW-NB15 (`src/agents.py`, `src/evaluate.py`) |
+| `huihui_ai/qwen3.5-abliterated:9b` | 6,6 Go | variante abliterated, essais via `--model` uniquement |
+| `qwen-sec-7b:latest` | 4,7 Go | variante, essais via `--model` uniquement |
+| `huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M` | 4,7 Go | variante, essais via `--model` uniquement |
 
 **Limite.** `qwen2.5:7b` (triage 7 alertes) et `deepseek-r1:8b` (329 s sur CPU) ne sont plus
 présents localement. Les mesures publiées dans `docs/rapport_technique.md` restent **celles du
-22–24/12/2026** avec ces modèles : elles ne sont pas réattribuées au nouveau modèle par défaut.
-Pour reproduire exactement le triage historique : `ollama pull qwen2.5:7b` puis
+22–24/12/2026** avec ces modèles : elles ne sont pas réattribuées au modèle par défaut actuel
+(`qwen2.5:3b`). Pour reproduire exactement le triage historique : `ollama pull qwen2.5:7b` puis
 `python src/triage.py --model qwen2.5:7b`.
+
+**Baselines triviales (cohérentes avec §6–7 du rapport).** `results/baselines/summary.json`
+(30/12/2026, commande `src/evaluate.py --agents always_monitor,always_ignore --outdir results/baselines`) :
+`always_monitor = −612,8`, `always_ignore = −560,0`, à comparer avec `llm = −598,2` et
+`reflex = −543,8` sur la même tranche de 2 000 flux (56 attaques, 1 944 normaux).
 
 ## 3. Inférence CPU
 

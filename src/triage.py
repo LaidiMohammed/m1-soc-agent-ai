@@ -17,12 +17,12 @@ RESULTS = ROOT / "results"
 INPUT = RESULTS / "alerts_received.jsonl"
 OUTPUT = RESULTS / "alerts_triaged.jsonl"
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
-# Current local inventory (30/12/2026, `ollama list`):
-# huihui_ai/qwen3.5-abliterated:9b, qwen-sec-7b:latest,
-# huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M, qwen2.5:3b.
-# Historical 7-alert evaluation used qwen2.5:7b (measured 7/7 expected);
-# pass --model qwen2.5:7b after `ollama pull qwen2.5:7b` to reproduce it.
-MODEL = "huihui_ai/qwen3.5-abliterated:9b"
+# Standard local model available in `ollama list` (30/12/2026) and used by the
+# UNSW-NB15 evaluation: qwen2.5:3b. Non-standard / abliterated models remain
+# selectable with --model for experiments without changing the published baseline.
+# Historical 7-alert triage used qwen2.5:7b (7/7 expected): `ollama pull qwen2.5:7b`
+# then `python src/triage.py --model qwen2.5:7b` reproduces that measurement.
+MODEL = "qwen2.5:3b"
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 HASH = re.compile(r"\b[a-fA-F0-9]{32}|[a-fA-F0-9]{40}|[a-fA-F0-9]{64}\b")
 DOMAIN = re.compile(r"\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b")

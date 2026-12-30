@@ -3,6 +3,10 @@
 Minimal Agentic SOC teaching lab: Wazuh alert → webhook → enrichment → local LLM
 triage → human approval → case creation. No automated blocking.
 
+**Équipe :** Laidi Mohammed (monôme, travail individuel) · **Encadrant :** équipe pédagogique
+M1 Sécurité Informatique, Université Oran 1 · **Dépôt public :**
+`https://github.com/LaidiMohammed/m1-soc-agent-ai`
+
 > **Ethics:** host-only lab, simulated alerts only, no external targets. The local LLM keeps all alert data on the machine. Every high-risk action requires explicit human approval (HITL).
 
 ## Architecture
@@ -126,10 +130,17 @@ python -m unittest discover -s tests -v   # 15 unit tests
 
 ## Update 30/12/2026 - Local LLM inventory & known issues
 
-`ollama list` (30/12/2026): `huihui_ai/qwen3.5-abliterated:9b`, `qwen-sec-7b:latest`,
-`huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M`, `qwen2.5:3b`.
-`src/triage.py` now defaults to `huihui_ai/qwen3.5-abliterated:9b`; the historical
-7-alert evaluation used `qwen2.5:7b` (reproducible via `ollama pull qwen2.5:7b` then
-`python src/triage.py --model qwen2.5:7b`). Published metrics are NOT reassigned to the
-new default. Wazuh TLS / Docker VHDX limits and workarounds:
-`docs/known_issues.md` and `docs/rapport_technique.md` §11.
+`ollama list` (30/12/2026): `qwen2.5:3b`, `huihui_ai/qwen3.5-abliterated:9b`,
+`qwen-sec-7b:latest`, `huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M`.
+`src/triage.py` defaults to the **standard** local model `qwen2.5:3b` (same as the UNSW-NB15
+evaluation); abliterated variants are selectable via `--model` for experiments only.
+Historical 7-alert triage used `qwen2.5:7b` (`ollama pull qwen2.5:7b` then
+`python src/triage.py --model qwen2.5:7b`). Published metrics are NOT reassigned to other
+models. Trivial baselines are reproducible:
+```bash
+python src/evaluate.py --csv data/unsw/unsw_nb15_slice_20k.csv --limit 2000 \
+  --agents always_monitor,always_ignore --outdir results/baselines
+# always_monitor = -612.8 ; always_ignore = -560.0 (results/baselines/summary.json)
+```
+Wazuh TLS / Docker VHDX limits and workarounds: `docs/known_issues.md` and
+`docs/rapport_technique.md` §11.

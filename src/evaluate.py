@@ -18,6 +18,17 @@ from agents import COST, LLMAgent, ModelBasedAgent, ReflexAgent, flow_cost
 from unsw_replay import load_flows
 
 
+class TrivialAgent:
+    """Deterministic baseline returning one constant action for every flow."""
+
+    def __init__(self, action: str, name: str):
+        self.action = action
+        self.name = name
+
+    def decide(self, flow):
+        return self.action, f"trivial baseline: always {self.action}"
+
+
 def run_agent(agent, df: pd.DataFrame, kind: str) -> pd.DataFrame:
     rows = []
     for idx, flow in df.iterrows():
@@ -100,7 +111,8 @@ def main() -> None:
     ap.add_argument("--csv", required=True, help="UNSW-NB15 CSV with official column names")
     ap.add_argument("--limit", type=int, default=2000, help="number of flows to replay")
     ap.add_argument("--offset", type=int, default=0, help="start row after chronological sort (slice)")
-    ap.add_argument("--agents", default="reflex,model,llm")
+    ap.add_argument("--agents", default="reflex,model,llm",
+                    help="comma-separated: always_monitor,always_ignore,reflex,model,llm")
     ap.add_argument("--model", default="qwen2.5:3b")
     ap.add_argument("--max-llm-calls", type=int, default=60)
     ap.add_argument("--outdir", default=str(Path("results") / "agents"))
@@ -112,6 +124,8 @@ def main() -> None:
     outdir.mkdir(parents=True, exist_ok=True)
 
     factories = {
+        "always_monitor": lambda: TrivialAgent("monitor", "always_monitor"),
+        "always_ignore": lambda: TrivialAgent("ignore", "always_ignore"),
         "reflex": lambda: ReflexAgent(),
         "model": lambda: ModelBasedAgent(),
         "llm": lambda: LLMAgent(model=args.model, max_calls=args.max_llm_calls),

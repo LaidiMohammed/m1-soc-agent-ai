@@ -3,9 +3,9 @@
 ## 1. Identité du projet
 - **Titre :** Tri automatisé d'alertes Wazuh par LLM local avec validation humaine (HITL)
 - **Matière :** Intelligence artificielle pour la cybersécurité (Projet 2 — Agent SOC)
-- **Équipe :** Laidi Mohammed (monôme) · **Promotion :** Master 1 Sécurité Informatique, Université Oran 1
+- **Équipe :** Laidi Mohammed (monôme, travail individuel) · **Encadrant :** équipe pédagogique M1 Sécurité Informatique, Université Oran 1 · **Promotion :** Master 1 Sécurité Informatique, Université Oran 1
 - **Date :** 22/12/2026
-- **Dépôt :** `m1-soc-agent-ai` (privé) · **Dashboard :** `http://127.0.0.1:8503`
+- **Dépôt :** `m1-soc-agent-ai` (public) · **Dashboard :** `http://127.0.0.1:8503`
 
 ## 2. Objectif
 Construire un **agent SOC minimal** : une alerte Wazuh est reçue par webhook, filtrée, enrichie, soumise à un LLM local qui rend un verdict JSON (verdict, confiance, technique MITRE, gravité), puis présentée à un opérateur qui décide de l'action. **Aucune action de blocage n'est automatique.**
@@ -23,7 +23,7 @@ Un SOC reçoit plus d'alertes qu'une équipe L1 ne peut en traiter manuellement.
 | Composant | Version / référence | Rôle |
 |---|---|---|
 | Wazuh | 4.14.9 (manager, indexer, dashboard) | collecte et règles d'alerte (compose validé) |
-| Ollama | `huihui_ai/qwen3.5-abliterated:9b` triage actuel (30/12) ; `qwen2.5:7b` triage historique, `qwen2.5:3b` évaluation UNSW (local, 127.0.0.1:11434) | verdict JSON local ; décision d'agent LLM |
+| Ollama | `qwen2.5:3b` standard (défaut `src/triage.py` + évaluation UNSW) ; `qwen2.5:7b` triage historique ; variantes abliterated via `--model` (local, 127.0.0.1:11434) | verdict JSON local ; décision d'agent LLM |
 | Python | 3.12.10 — Flask 3.1.3, requests 2.31.0, pandas 3.1.2, Streamlit 1.68.0 | pipeline et UI |
 | n8n / TheHive / Cortex | images définies dans Compose | orchestration et gestion de cas |
 | Matériel | HP EliteBook R7 5850U, 16 Go RAM, CPU uniquement | exécution locale |
@@ -55,7 +55,8 @@ Modules : `ingest.py` (webhook et déduplication), `enrich.py` (IOC IP/hash/doma
 - **Évaluation UNSW-NB15 (projet IA) :** rejeu chronologique, 3 agents (réflexe / modèle / LLM `qwen2.5:3b`), utilités tranche 0 −543,8 / −5 563,6 / −598,2 ; LLM 40 appels, 0 invalide, latence moyenne 5 451,0 ms ; sur 10 tranches, utilités moyennes −1337,74 / −5487,32 / −1038,02 (IC bootstrap au rapport §6.4 ; détail : `docs/agent_design.md`).
 - **Actions :** 4 candidats produits, **0 exécuté** (règle HITL respectée).
 - **Wazuh :** 3 images 4.14.9 tirées (7,51 Go), Compose validé, mais certificat TLS intégré `demo.indexer` et saturation du VHDX Docker → **aucune alerte Wazuh réelle capturée**.
-- **Inventaire Ollama au 30/12/2026 :** `huihui_ai/qwen3.5-abliterated:9b`, `qwen-sec-7b:latest`, `huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M`, `qwen2.5:3b`. `qwen2.5:7b` et `deepseek-r1:8b` ne sont plus locaux ; les mesures ci-dessus restent celles du 22–24/12/2026 (reproductibles via `--model`), détail dans `docs/known_issues.md`.
+- **Baselines triviales (30/12/2026) :** `always_monitor` −612,8 ; `always_ignore` −560,0 (`results/baselines/summary.json`). Le LLM (−598,2) est proche de « toujours surveiller » (1 617 `monitor`/2 000) et reste derrière `reflex` (−543,8) sur la tranche 0.
+- **Inventaire Ollama au 30/12/2026 :** `qwen2.5:3b` (défaut standard), `huihui_ai/qwen3.5-abliterated:9b`, `qwen-sec-7b:latest`, `huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M`. `qwen2.5:7b` et `deepseek-r1:8b` ne sont plus locaux ; les mesures ci-dessus restent celles du 22–24/12/2026 (reproductibles via `--model`), détail dans `docs/known_issues.md`.
 - Rapport détaillé : `docs/rapport_technique.pdf` (6 pages).
 
 ## 9. Reproductibilité et limites

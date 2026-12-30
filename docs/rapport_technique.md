@@ -141,7 +141,7 @@ est autonome (Python + API Ollama locale) et ne dépend pas de cet outil à l'ex
 Un serveur **MCP lecture seule** du workspace (dossier `mcp-workspace-server/` sur la
 machine de développement, configurations Claude Desktop / `.mcp.json`) a servi à la
 relecture externe des fichiers pendant le développement ; il n'est pas utilisé par le
-runtime SOC. Le code est versionné sur **GitHub en dépôt privé**
+runtime SOC. Le code est versionné sur **GitHub en dépôt public**
 (`LaidiMohammed/m1-soc-agent-ai`), sans aucun effet sur l'exécution locale.
 
 <p><img src="assets/ollama_list.png" width="100%" alt="Capture du terminal ollama list"></p>
@@ -152,8 +152,21 @@ présents ; seul `qwen2.5:3b` sert à l'évaluation UNSW, `qwen2.5:7b` au triage
 
 ### 6. Résultats
 
+**Baselines triviales (reproductibles, `results/baselines/summary.json`).**
+
+| Baseline | Décision constante | Utilité | Attaques ignorées | Coût moyen |
+|---|---|---:|---:|---:|
+| `always_monitor` | `monitor` sur 2 000 flux | −612,8 | 0 | 0,3064 |
+| `always_ignore` | `ignore` sur 2 000 flux | −560,0 | 56 | 0,2800 |
+
+Calcul vérifié par `python src/evaluate.py --csv data/unsw/unsw_nb15_slice_20k.csv --limit 2000 --agents always_monitor,always_ignore --outdir results/baselines` :
+`always_monitor = −(56 × 4,0 + 1 944 × 0,2) = −612,8` ;
+`always_ignore = −(56 × 10,0 + 1 944 × 0,0) = −560,0`.
+
 | Agent | Utilité | Coût moyen | Attaques ignorées | Normaux bloqués | Actions |
 |---|---:|---:|---:|---:|---|
+| `always_ignore` (baseline) | −560,0 | 0,2800 | 56 | 0 | ignore 2000 |
+| `always_monitor` (baseline) | −612,8 | 0,3064 | 0 | 0 | monitor 2000 |
 | `reflex` | **−543,8** | 0,2719 | 50 | 0 | ignore 1895, monitor 105 |
 | `model` | −5563,6 | 2,7818 | 7 | **1778** | ignore 100, monitor 105, block_src 1795 |
 | `llm` | −598,2 | 0,2991 | **10** | 0 | ignore 383, monitor 1617 |
@@ -165,40 +178,22 @@ présents ; seul `qwen2.5:3b` sert à l'évaluation UNSW, `qwen2.5:7b` au triage
 - **HITL** : `[respond] executed 1 approved action(s); no blocking performed` ; cas local créé
   dans `results/thehive_cases.jsonl` (`web01 - T1110`), journal `results/respond_execute_approved.log`.
 
-#### 6.1 Matrices action / réalité (logs de décision)
-| Agent | Action | Normal (0) | Attaque (1) |
-|---|---|---:|---:|
-| `reflex` | ignore | 1845 | 50 |
-| `reflex` | monitor | 99 | 6 |
-| `model` | block_src | 1778 | 17 |
-| `model` | monitor | 73 | 32 |
-| `model` | ignore | 93 | 7 |
-| `llm` | monitor | 1571 | 46 |
-| `llm` | ignore | 373 | 10 |
+#### 6.1 Matrices action / réalité
+Détail des matrices par agent reporté en **Annexe A** (tableau A.1), pour respecter la limite
+de 6 pages hors annexes. Synthèse : `model` → block_src sur 1 778 normaux et 17 attaques ;
+`llm` → monitor sur 46 attaques et 1 571 normaux ; `reflex` → ignore sur 50 attaques.
 
 #### 6.2 Sources les plus bloquées par `model`
-| srcip | Flux bloqués |
-|---|---:|
-| 59.166.0.0 | 205 |
-| 59.166.0.5 | 201 |
-| 59.166.0.3 | 200 |
-| 59.166.0.8 | 189 |
-| 59.166.0.7 | 176 |
-
-Ces adresses émettent majoritairement des flux étiquetés **normaux** dans UNSW-NB15 : le
-sur-blocage vient de compteurs par source qui ne distinguent pas un serveur actif d'un
-attaquant.
+Détail en **Annexe A** (tableau A.2). Ces adresses émettent majoritairement des flux
+étiquetés **normaux** dans UNSW-NB15 : le sur-blocage vient de compteurs par source qui ne
+distinguent pas un serveur actif d'un attaquant.
 
 #### 6.3 Exemple de justification LLM (réponse réelle, en cache)
 > « Suspicious HTTP traffic with multiple distinct destination ports and recent suspicious activity. »
 > (`qwen2.5:3b`, extrait de `results/agents/decisions_llm.csv`)
 
 #### 6.4 Dix tranches de 2 000 flux (export complet de 20 000)
-| Agent | Utilité moyenne | IC 95 % (bootstrap) | Étendue |
-|---|---:|---|---:|
-| `reflex` | −1337,74 | [−1620,18 ; −1067,44] | 1608,6 |
-| `model` | −5487,32 | [−5569,42 ; −5422,28] | 393,0 |
-| `llm` | **−1038,02** | [−1183,84 ; −889,28] | 882,4 |
+Tableau détaillé en **Annexe A** (tableau A.3) : `llm` −1038,02 > `reflex` −1337,74 > `model` −5487,32 (IC bootstrap à 95 %). | `llm` | **−1038,02** | [−1183,84 ; −889,28] | 882,4 |
 
 Dix tranches d'un seul export de 20 000 flux (offsets 0 à 18 000), IC bootstrap à 95 %
 sur la moyenne (graine 42, 10 000 rééchantillonnages, `src/aggregate_slices.py`).
@@ -222,6 +217,18 @@ légitimes très actives. `reflex` : 50 attaques ignorées × 10 = 500 points (9
 `llm` améliore la détection des attaques (+40 attaques non ignorées) pour +54,4 de coût et
 218 s de latence ; `model` a été recalibré (voir ci-dessous). Le LLM ne peut pas traiter chaque flux à
 haut débit : fenêtrage et cache sont indispensables.
+
+**Comparaison aux baselines triviales (lecture critique).** Sur les 2 000 flux,
+`always_monitor` donne −612,8 et `always_ignore` −560,0. Le `llm` (−598,2) est **presque
+équivalent à « toujours surveiller »** : il émet 1 617 `monitor` sur 2 000 décisions
+(80,9 %), n'ignore que 10 attaques contre 56 pour `always_ignore`, et ne bloque rien. Il
+bat `always_monitor` de 14,6 points mais est **dépassé par la baseline `always_ignore`
+(−560,0)** et par `reflex` (−543,8) sur cette tranche. Ce constat invite à ne pas sur-interpréter
+le gain du LLM : son intérêt principal est de réduire les attaques ignorées (10 contre 50 pour
+`reflex`, 0 pour `always_monitor`) au prix d'une latence de 218 s, pas de dépasser les
+baselines en utilité brute. Sur les 10 tranches en revanche, le LLM obtient la meilleure
+utilité moyenne (−1038,02 contre −1337,74 pour `reflex`), les tranches étant plus riches en
+attaques que la tranche 0.
 
 **Recalibration de `model` (avant/après, 10 tranches).** Seuils relevés par rapport à
 l'agent d'origine (blocage : ≥14/20 flux suspects sur ≥10 ports au lieu de ≥8/20 sur
@@ -273,15 +280,53 @@ avec `src/prepare_unsw.py` ; `src/evaluate.py --limit 2000` régénère
 **FAIT OBSERVÉ.** `ollama list` sur la machine de développement retourne désormais :
 `huihui_ai/qwen3.5-abliterated:9b` (6,6 Go), `qwen-sec-7b:latest` (4,7 Go),
 `huihui_ai/qwen2.5-coder-abliterate:7b-instruct-q4_K_M` (4,7 Go), `qwen2.5:3b` (1,9 Go).
-`qwen2.5:7b` et `deepseek-r1:8b` ne sont plus téléchargés localement. En cohérence,
-`src/triage.py` utilise par défaut `huihui_ai/qwen3.5-abliterated:9b` et conserve
-`--model` pour rejouer les mesures historiques (`ollama pull qwen2.5:7b` puis
-`python src/triage.py --model qwen2.5:7b`).
+`qwen2.5:7b` et `deepseek-r1:8b` ne sont plus téléchargés localement.
 
-**HYPOTHÈSE.** Le passage à un modèle local « abliterated » peut réduire les refus sur des
-alertes ambiguës, sans changer l'architecture ni la garantie HITL (aucune action automatique).
+**Décision de reproductibilité.** Conformément à la recommandation de relecture, `src/triage.py`
+utilise à nouveau par défaut un modèle **standard** disponible localement, `qwen2.5:3b`
+(identique à celui de l'évaluation UNSW-NB15). Les variantes « abliterated » installées sur la
+machine restent accessibles pour des essais via `--model`, **sans modifier le modèle par défaut**
+ni les résultats publiés. Pour rejouer la mesure historique du triage 7 alertes :
+`ollama pull qwen2.5:7b` puis `python src/triage.py --model qwen2.5:7b`.
+
+**Pourquoi des modèles « abliterated » sont présents localement (et non retenus par défaut).**
+Ces variantes retirent certaines restrictions de refus et servent uniquement à explorer la
+robustesse du prompt de triage sur des alertes ambiguës, dans le laboratoire isolé. Elles ne
+sont **pas** nécessaires à la démonstration : le HITL (validation humaine obligatoire, aucun
+blocage automatique) reste la garantie de sécurité du système, indépendamment du modèle.
+Un modèle standard est préférable par défaut pour la reproductibilité académique.
 
 **LIMITE.** Les résultats chiffrés des §5–7 (triage 7/7, utilités UNSW-NB15, latences) ont été
-mesurés avec `qwen2.5:3b`, `qwen2.5:7b` et `deepseek-r1:8b` aux dates indiquées ; ils ne sont
-**pas** attribués au nouveau modèle par défaut. Aucune nouvelle mesure n'est publiée sans
-exécution effective. Détails et contournements : `docs/known_issues.md`.
+mesurés avec `qwen2.5:3b`, `qwen2.5:7b` et `deepseek-r1:8b` aux dates indiquées ; aucun de ces
+chiffres n'est attribué aux variantes « abliterated » ni à une exécution non réalisée.
+Détails et contournements : `docs/known_issues.md`.
+
+---
+
+## Annexe A — Tableaux détaillés (hors limite de 6 pages)
+
+### A.1 Matrices action / réalité (logs de décision)
+| Agent | Action | Normal (0) | Attaque (1) |
+|---|---|---:|---:|
+| `reflex` | ignore | 1845 | 50 |
+| `reflex` | monitor | 99 | 6 |
+| `model` | block_src | 1778 | 17 |
+| `model` | monitor | 73 | 32 |
+| `model` | ignore | 93 | 7 |
+| `llm` | monitor | 1571 | 46 |
+| `llm` | ignore | 373 | 10 |
+
+### A.2 Sources les plus bloquées par `model`
+| srcip | Flux bloqués |
+|---|---:|
+| 59.166.0.0 | 205 |
+| 59.166.0.5 | 201 |
+| 59.166.0.3 | 200 |
+| 59.166.0.8 | 189 |
+| 59.166.0.7 | 176 |
+
+### A.3 Dix tranches de 2 000 flux (export complet de 20 000)
+| Agent | Utilité moyenne | IC 95 % (bootstrap) | Étendue |
+|---|---:|---|---:|
+| `reflex` | −1337,74 | [−1620,18 ; −1067,44] | 1608,6 |
+| `model` | −5487,32 | [−5569,42 ; −5422,28] | 393,0 |
